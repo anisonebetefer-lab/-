@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>אמת או חובה 😈</title>
+  <title>אמת או חובה 😈 Anime Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mplus+1p:wght@700;800;900&family=Assistant:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -17,21 +17,20 @@
     }
 
     body {
-      font-family: 'Assistant', system-ui, -apple-system, sans-serif;
-      background: #100003;
+      font-family: 'Assistant', sans-serif;
+      background: #090008;
       background-image: 
-        radial-gradient(circle at center, #520510 0%, #0a0002 90%),
-        radial-gradient(circle at 20% 20%, rgba(235, 47, 6, 0.25) 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(184, 15, 10, 0.3) 0%, transparent 40%);
+        radial-gradient(circle at 50% 30%, rgba(255, 42, 109, 0.25) 0%, transparent 70%),
+        radial-gradient(circle at 80% 80%, rgba(5, 217, 232, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #0d0012 0%, #030005 100%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 16px;
       overflow-x: hidden;
-      position: relative;
     }
 
     .container {
@@ -44,34 +43,36 @@
     }
 
     .header {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
     }
 
     .header h1 {
-      font-size: 2.1rem;
-      font-weight: 800;
-      background: linear-gradient(45deg, #ff4b5c, #ff2a4b, #ff758c);
+      font-family: 'Mplus 1p', 'Assistant', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #ff2a6d, #ff758c, #05d9e8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.5px;
-      margin-bottom: 4px;
-      text-shadow: 0 0 20px rgba(255, 42, 75, 0.4);
+      text-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
     }
 
     .stage-badge {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
-      color: #ff758c;
+      color: #05d9e8;
+      text-shadow: 0 0 8px rgba(5, 217, 232, 0.6);
     }
 
     .progress-box {
       width: 100%;
-      background: rgba(35, 0, 8, 0.8);
-      border-radius: 12px;
+      background: rgba(20, 5, 25, 0.85);
+      border-radius: 14px;
       padding: 8px 12px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(255, 75, 92, 0.35);
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(255, 42, 109, 0.4);
+      box-shadow: 0 0 12px rgba(255, 42, 109, 0.2);
       text-align: center;
     }
 
@@ -87,16 +88,16 @@
     .progress-fill {
       height: 100%;
       width: 3%;
-      background: linear-gradient(90deg, #ff2a4b, #ff758c);
+      background: linear-gradient(90deg, #ff2a6d, #05d9e8);
       transition: width 0.4s ease;
-      box-shadow: 0 0 10px #ff2a4b;
+      box-shadow: 0 0 10px #ff2a6d;
     }
 
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 420px;
-      margin-bottom: 16px;
+      height: 430px;
+      margin-bottom: 14px;
     }
 
     .card {
@@ -105,7 +106,7 @@
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      border-radius: 24px;
+      border-radius: 20px;
     }
 
     .card.flipped {
@@ -117,25 +118,24 @@
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      border-radius: 24px;
+      border-radius: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 18px;
-      border: 1.5px solid rgba(255, 75, 92, 0.45);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
+      padding: 16px;
+      border: 2px solid #ff2a6d;
+      box-shadow: 0 0 25px rgba(255, 42, 109, 0.35), inset 0 0 15px rgba(0, 0, 0, 0.8);
     }
 
     .card-front {
-      background: linear-gradient(145deg, #2b030a, #130004);
-      color: #ffb3c1;
+      background: linear-gradient(150deg, #1f031b, #0a000d);
       justify-content: center;
     }
 
     .coin-container {
-      width: 90px;
-      height: 90px;
+      width: 100px;
+      height: 100px;
       perspective: 1000px;
       margin-bottom: 16px;
       cursor: pointer;
@@ -161,87 +161,96 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      border: 3px solid #ffb380;
-      box-shadow: 0 0 20px rgba(255, 75, 92, 0.6);
+      border: 3px solid #05d9e8;
+      box-shadow: 0 0 20px rgba(5, 217, 232, 0.8);
     }
 
-    .coin-heads { background: linear-gradient(135deg, #d4143d, #80001c); color: #fff; }
-    .coin-tails { background: linear-gradient(135deg, #ff4b2b, #b30000); color: #fff; transform: rotateY(180deg); }
-    .coin-side span { font-size: 2rem; }
-    .coin-side label { font-size: 0.7rem; margin-top: 2px; }
+    .coin-heads { background: linear-gradient(135deg, #ff2a6d, #800033); color: #fff; }
+    .coin-tails { background: linear-gradient(135deg, #05d9e8, #005662); color: #fff; transform: rotateY(180deg); }
+    .coin-side span { font-size: 2.2rem; }
+    .coin-side label { font-size: 0.75rem; margin-top: 2px; }
 
     .card-back {
-      background: linear-gradient(145deg, #38040e, #1a0005);
+      background: linear-gradient(150deg, #260222, #0d0012);
       transform: rotateY(180deg);
     }
 
     .badge {
       display: inline-flex;
-      padding: 4px 14px;
+      padding: 4px 16px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 800;
+      letter-spacing: 0.5px;
     }
 
-    .badge.truth { background: rgba(255, 42, 75, 0.25); border: 1px solid rgba(255, 75, 140, 0.5); color: #ffb3c1; }
-    .badge.dare { background: rgba(255, 75, 43, 0.25); border: 1px solid rgba(255, 75, 43, 0.5); color: #ffd1b3; }
+    .badge.truth { background: rgba(5, 217, 232, 0.2); border: 1.5px solid #05d9e8; color: #05d9e8; text-shadow: 0 0 8px #05d9e8; }
+    .badge.dare { background: rgba(255, 42, 109, 0.2); border: 1.5px solid #ff2a6d; color: #ff2a6d; text-shadow: 0 0 8px #ff2a6d; }
 
-    /* Visual Demo Container */
+    /* Anime Visual Display Box */
     .anim-box {
       width: 100%;
-      height: 140px;
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 8px 0;
-      background: rgba(0, 0, 0, 0.35);
+      margin: 6px 0;
+      background: rgba(0, 0, 0, 0.65);
       border-radius: 16px;
-      border: 1px stroke rgba(255, 117, 140, 0.3);
+      border: 1px solid rgba(255, 42, 109, 0.4);
       overflow: hidden;
       position: relative;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
     }
 
     .anim-box svg {
-      width: 120px;
-      height: 120px;
+      width: 140px;
+      height: 140px;
     }
 
-    /* Clear Visual Keyframe Animations */
-    @keyframes lipMove {
-      0%, 100% { transform: scale(1) translateX(0); }
-      50% { transform: scale(1.1) translateX(-6px); }
+    /* Keyframe Animations Anime Style */
+    @keyframes animePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #ff2a6d); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px #ff2a6d); }
     }
 
-    @keyframes handRub {
+    @keyframes animeKiss {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-8px, 4px) rotate(-5deg); }
+    }
+
+    @keyframes animeBlush {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes animeRub {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(10deg); }
+      50% { transform: translateY(-6px) rotate(12deg); }
     }
 
-    @keyframes neckKiss {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(-5px, 3px); }
+    @keyframes animeSparkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.2) rotate(45deg); opacity: 1; }
     }
 
-    @keyframes pulseHeart {
-      0%, 100% { transform: scale(0.9); opacity: 0.7; }
-      50% { transform: scale(1.15); opacity: 1; }
-    }
-
-    .act-kiss { animation: lipMove 1.5s infinite ease-in-out; }
-    .act-rub { animation: handRub 1.4s infinite ease-in-out; }
-    .act-neck { animation: neckKiss 1.6s infinite ease-in-out; }
-    .act-heart { animation: pulseHeart 1.2s infinite ease-in-out; transform-origin: center; }
+    .act-anime-kiss { animation: animeKiss 1.2s infinite ease-in-out; }
+    .act-anime-heart { animation: animePulse 1s infinite ease-in-out; transform-origin: center; }
+    .act-anime-blush { animation: animeBlush 1.5s infinite ease-in-out; }
+    .act-anime-rub { animation: animeRub 1.2s infinite ease-in-out; transform-origin: center; }
+    .act-anime-sparkle { animation: animeSparkle 1.4s infinite ease-in-out; transform-origin: center; }
 
     .card-text {
       font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.45;
+      font-weight: 700;
+      line-height: 1.4;
       color: #ffffff;
       text-align: center;
       flex-grow: 1;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0 4px;
     }
 
     .controls {
@@ -253,9 +262,9 @@
 
     .btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
-      border-radius: 18px;
+      border-radius: 16px;
       font-family: inherit;
       font-size: 1.05rem;
       font-weight: 800;
@@ -265,19 +274,22 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 25px rgba(179, 0, 28, 0.5);
+      box-shadow: 0 0 15px rgba(255, 42, 109, 0.4);
+      transition: transform 0.1s;
     }
 
-    .btn-coin { background: linear-gradient(135deg, #ff2a4b, #b3001c); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-coin { background: linear-gradient(135deg, #ff2a6d, #990033); }
     .btn-choice { display: flex; gap: 10px; }
     .btn-sub {
       flex: 1; padding: 11px; border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      font-weight: 700; color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 800; color: white;
       background: rgba(255, 255, 255, 0.08); cursor: pointer;
     }
 
-    .footer { margin-top: 12px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.4); }
+    .footer { margin-top: 10px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); }
   </style>
 </head>
 <body>
@@ -285,11 +297,11 @@
   <div class="container">
     <div class="header">
       <h1>אמת או חובה 😈</h1>
-      <div id="stageTitle" class="stage-badge">שלב 1: 🌶️ חימום</div>
+      <div id="stageTitle" class="stage-badge">STAGE 1: 🌶️ CHILL</div>
     </div>
 
     <div class="progress-box">
-      <span id="progressText" style="font-size: 0.85rem; opacity: 0.85;">טמפרטורת המשחק: 3% (חימום)</span>
+      <span id="progressText" style="font-size: 0.85rem; opacity: 0.9;">מד חום: 3% (חימום)</span>
       <div class="progress-bar-bg">
         <div id="progressFill" class="progress-fill"></div>
       </div>
@@ -301,18 +313,18 @@
         <div class="card-face card-front">
           <div class="coin-container" onclick="spinCoinAndDraw()">
             <div class="coin" id="coin">
-              <div class="coin-side coin-heads"><span>💋</span><label>אמת</label></div>
-              <div class="coin-side coin-tails"><span>🔥</span><label>חובה</label></div>
+              <div class="coin-side coin-heads"><span>💬</span><label>TRUTH</label></div>
+              <div class="coin-side coin-tails"><span>🔥</span><label>DARE</label></div>
             </div>
           </div>
-          <div style="font-size: 0.95rem; opacity: 0.9;">לחצו על המטבע לסחרור הגורל!</div>
+          <div style="font-size: 0.95rem; font-weight: 700; color: #05d9e8; text-shadow: 0 0 8px #05d9e8;">לחצו על המטבע לסחרור הגורל!</div>
         </div>
 
         <!-- Back -->
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           
-          <!-- Explicit Visual Graphic Box -->
+          <!-- Anime Visual Graphic Box -->
           <div class="anim-box" id="animBox"></div>
 
           <div id="cardText" class="card-text">טוען...</div>
@@ -328,7 +340,7 @@
       </div>
     </div>
 
-    <div class="footer">מיוצר באהבה עבורכם ❤️</div>
+    <div class="footer">Anime Romance Game Edition ✨</div>
   </div>
 
   <script>
@@ -338,83 +350,94 @@
     let isSpinning = false;
     let coinRotation = 0;
 
-    // High-Clarity Task-Specific Illustrations
-    const taskIllustrations = {
+    // High-Clarity Anime-Style Visuals
+    const animeIllustrations = {
       lipKiss: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="22" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">נשיקה בשפתיים</text>
-          <!-- Left Lips -->
-          <path d="M 25,45 Q 35,38 43,48 Q 35,58 25,50 Z" fill="#ff4b5c"/>
-          <!-- Right Lips Moving -->
-          <g class="act-kiss">
-            <path d="M 75,45 Q 65,38 57,48 Q 65,58 75,50 Z" fill="#ff2a4b"/>
+          <!-- Manga Speed Lines Background -->
+          <path d="M0,0 L100,100 M100,0 L0,100 M50,0 L50,100 M0,50 L100,50" stroke="rgba(255,42,109,0.15)" stroke-width="1"/>
+          <!-- Anime Girl Face Contour (Left Side) -->
+          <path d="M 20,25 C 22,45 32,58 42,62" stroke="#ff2a6d" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="28" cy="48" rx="5" ry="3" fill="#ff758c" class="act-anime-blush"/>
+          <!-- Anime Lips Kissing -->
+          <g class="act-anime-kiss">
+            <path d="M 42,58 C 48,50 58,50 64,58 C 58,64 48,64 42,58 Z" fill="#ff2a6d" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M 45,58 Q 53,61 61,58" stroke="#ffffff" stroke-width="1"/>
           </g>
-          <!-- Sparkles/Hearts -->
-          <path class="act-heart" d="M 50,32 Q 50,26 46,26 Q 42,26 42,30 Q 42,34 50,40 Q 58,34 58,30 Q 58,26 54,26 Q 50,26 50,32 Z" fill="#ff758c"/>
+          <!-- Anime Glowing Hearts -->
+          <path class="act-anime-heart" d="M 50,22 Q 50,16 45,16 Q 40,16 40,21 Q 40,26 50,33 Q 60,26 60,21 Q 60,16 55,16 Q 50,16 50,22 Z" fill="#05d9e8"/>
+          <text x="50" y="90" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">נשיקה בשפתיים</text>
         </svg>
       `,
       neckKiss: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">נשיקה בצוואר</text>
-          <!-- Neck Profile -->
-          <path d="M 35,25 Q 38,50 30,85 M 55,25 Q 58,50 65,85" stroke="#ff758c" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- Lips Kissing Neck -->
-          <g class="act-neck">
-            <path d="M 62,50 Q 52,43 47,52 Q 52,60 62,54 Z" fill="#ff2a4b"/>
+          <!-- Neck & Shoulder Lines -->
+          <path d="M 30,20 Q 32,50 25,85 M 58,20 Q 55,50 75,85" stroke="#05d9e8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Blush Marks on Neck -->
+          <line x1="36" y1="45" x2="44" y2="42" stroke="#ff2a6d" stroke-width="2" class="act-anime-blush"/>
+          <line x1="37" y1="50" x2="45" y2="47" stroke="#ff2a6d" stroke-width="2" class="act-anime-blush"/>
+          <!-- Anime Lips Kissing Neck -->
+          <g class="act-anime-kiss">
+            <path d="M 56,42 Q 46,36 40,45 Q 46,54 56,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
           </g>
+          <text x="50" y="15" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">נשיקה בצוואר</text>
         </svg>
       `,
       massage: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">עיסוי מפנק</text>
-          <!-- Back Contour -->
-          <path d="M 20,75 Q 50,65 80,75" stroke="#ff758c" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <!-- Hands Massaging -->
-          <g class="act-rub">
-            <ellipse cx="42" cy="52" rx="10" ry="6" fill="#ff2a4b"/>
-            <ellipse cx="58" cy="52" rx="10" ry="6" fill="#ff2a4b"/>
+          <!-- Back Contour Anime Lines -->
+          <path d="M 15,70 Q 50,55 85,70" stroke="#05d9e8" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Anime Hands with Magic Aura -->
+          <g class="act-anime-rub">
+            <path d="M 35,48 C 38,35 48,35 50,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
+            <path d="M 52,48 C 55,35 65,35 67,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
           </g>
-          <text x="50" y="42" font-size="12" class="act-heart" text-anchor="middle">✨</text>
+          <text x="50" y="32" font-size="14" class="act-anime-sparkle" text-anchor="middle" fill="#05d9e8">✨</text>
+          <text x="50" y="90" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">עיסוי מפנק</text>
         </svg>
       `,
       hug: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">חיבוק הדוק</text>
-          <circle cx="38" cy="38" r="9" fill="#ff758c"/>
-          <circle cx="62" cy="38" r="9" fill="#ff2a4b"/>
-          <g class="act-heart">
-            <path d="M 28,55 C 28,80 72,80 72,55" stroke="#ff2a4b" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <!-- Two Anime Chibi Silhouette Embrace -->
+          <circle cx="38" cy="35" r="10" fill="#05d9e8"/>
+          <circle cx="62" cy="35" r="10" fill="#ff2a6d"/>
+          <g class="act-anime-heart">
+            <path d="M 25,58 C 25,82 75,82 75,58" stroke="#ff2a6d" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M 30,55 C 30,75 70,75 70,55" stroke="#05d9e8" stroke-width="4" fill="none" stroke-linecap="round"/>
           </g>
+          <text x="50" y="92" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">חיבוק הדוק</text>
         </svg>
       `,
       touch: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">ליטוף עדין</text>
-          <!-- Body Line -->
-          <path d="M 20,65 Q 50,55 80,65" stroke="#ff758c" stroke-width="4" fill="none"/>
-          <!-- Hand Stroking -->
-          <g class="act-rub">
-            <path d="M 40,48 C 45,38 55,38 60,48 Z" fill="#ff2a4b"/>
+          <!-- Smooth Leg/Arm Line -->
+          <path d="M 15,65 Q 50,50 85,65" stroke="#ff2a6d" stroke-width="3.5" fill="none"/>
+          <!-- Anime Hand Touching -->
+          <g class="act-anime-rub">
+            <path d="M 40,48 Q 50,38 60,48 Z" fill="#05d9e8" stroke="#fff" stroke-width="1"/>
           </g>
+          <circle cx="50" cy="42" r="3" fill="#fff" class="act-anime-sparkle"/>
+          <text x="50" y="88" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">ליטוף עדין</text>
         </svg>
       `,
       whisper: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">לחישה באוזן</text>
-          <!-- Ear -->
-          <path d="M 35,35 C 45,35 45,65 35,65 C 30,65 30,35 35,35 Z" stroke="#ff758c" stroke-width="3" fill="none"/>
+          <!-- Anime Ear Outline -->
+          <path d="M 32,30 C 45,30 45,65 32,65" stroke="#05d9e8" stroke-width="3" fill="none"/>
           <!-- Lips Whispering -->
-          <g class="act-kiss">
-            <path d="M 70,45 Q 58,48 50,50 Q 58,52 70,55 Z" fill="#ff2a4b"/>
+          <g class="act-anime-kiss">
+            <path d="M 72,42 Q 58,46 48,48 Q 58,50 72,54 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
           </g>
-          <text x="44" y="32" font-size="10" fill="#ff758c" class="act-heart">💬</text>
+          <!-- Speech Bubble Pulse -->
+          <text x="40" y="28" font-size="12" class="act-anime-heart" fill="#05d9e8">💬</text>
+          <text x="50" y="88" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">לחישה באוזן</text>
         </svg>
       `,
       talk: `
         <svg viewBox="0 0 100 100">
-          <text x="50" y="22" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">שאלת אמת</text>
-          <circle cx="50" cy="55" r="22" fill="none" stroke="#ff758c" stroke-width="3"/>
-          <text x="50" y="63" font-size="22" fill="#ff2a4b" text-anchor="middle" font-weight="bold" class="act-heart">?</text>
+          <circle cx="50" cy="50" r="28" fill="none" stroke="#05d9e8" stroke-width="3.5"/>
+          <text x="50" y="60" font-size="28" fill="#ff2a6d" text-anchor="middle" font-weight="900" class="act-anime-heart">?</text>
+          <text x="50" y="92" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">שאלת אמת</text>
         </svg>
       `
     };
@@ -597,36 +620,35 @@
       progressFill.style.width = pct + '%';
 
       if (currentLevel === 1) {
-        stageTitle.textContent = 'שלב 1: 🌶️ חימום';
-        progressText.textContent = `טמפרטורת המשחק: ${pct}% (חימום)`;
+        stageTitle.textContent = 'STAGE 1: 🌶️ CHILL';
+        progressText.textContent = `מד חום: ${pct}% (חימום)`;
       } else if (currentLevel === 2) {
-        stageTitle.textContent = 'שלב 2: 🔥 מגע חושני';
-        progressText.textContent = `טמפרטורת המשחק: ${pct}% (מגע חושני!)`;
+        stageTitle.textContent = 'STAGE 2: 🔥 ECCHI TOUCH';
+        progressText.textContent = `מד חום: ${pct}% (מגע חושני!)`;
       } else {
         if (cardCount < 25) {
-          stageTitle.textContent = 'שלב 3: 💥 ללא גבולות (אוראלי)';
-          progressText.textContent = `טמפרטורת המשחק: ${pct}% (מין אוראלי)`;
+          stageTitle.textContent = 'STAGE 3: 💥 NO LIMITS (ORAL)';
+          progressText.textContent = `מד חום: ${pct}% (מין אוראלי)`;
         } else {
-          stageTitle.textContent = 'שלב 3: 💥 שיא התשוקה (חדירה)';
-          progressText.textContent = `טמפרטורת המשחק: 100% (חדירה בלבד!)`;
+          stageTitle.textContent = 'STAGE 3: 💥 MAXIMUM CLIMAX';
+          progressText.textContent = `מד חום: 100% (חדירה בלבד!)`;
         }
       }
     }
 
-    // Precise Text-to-Graphic Mapping
-    function selectIllustration(text, type) {
-      if (type === 'truth') return taskIllustrations.talk;
+    function selectAnimeIllustration(text, type) {
+      if (type === 'truth') return animeIllustrations.talk;
 
       if (text.includes("צוואר") || text.includes("אוזן")) {
-        return text.includes("לחש") ? taskIllustrations.whisper : taskIllustrations.neckKiss;
-      } else if (text.includes("שפתיים") || text.includes("נשיקה איטית") || text.includes("נשק/י")) {
-        return taskIllustrations.lipKiss;
+        return text.includes("לחש") ? animeIllustrations.whisper : animeIllustrations.neckKiss;
+      } else if (text.includes("שפתיים") || text.includes("נשיקה") || text.includes("נשק/י")) {
+        return animeIllustrations.lipKiss;
       } else if (text.includes("עיסוי") || text.includes("עסה")) {
-        return taskIllustrations.massage;
+        return animeIllustrations.massage;
       } else if (text.includes("חיבוק") || text.includes("תפוס/י")) {
-        return taskIllustrations.hug;
+        return animeIllustrations.hug;
       } else {
-        return taskIllustrations.touch;
+        return animeIllustrations.touch;
       }
     }
 
@@ -663,16 +685,16 @@
       const animBox = document.getElementById('animBox');
 
       cardText.textContent = randomText;
-      animBox.innerHTML = selectIllustration(randomText, type);
+      animBox.innerHTML = selectAnimeIllustration(randomText, type);
 
       if (type === 'truth') {
-        badge.textContent = 'אמת 💬';
+        badge.textContent = 'TRUTH 💬';
         badge.className = 'badge truth';
-        cardBack.style.borderColor = 'rgba(255, 117, 140, 0.5)';
+        cardBack.style.borderColor = '#05d9e8';
       } else {
-        badge.textContent = 'חובה 🔥';
+        badge.textContent = 'DARE 🔥';
         badge.className = 'badge dare';
-        cardBack.style.borderColor = 'rgba(255, 75, 43, 0.5)';
+        cardBack.style.borderColor = '#ff2a6d';
       }
 
       if (!isFlipped) {
