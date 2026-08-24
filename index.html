@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משחק זוגי אינטימי</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1a0910;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .card {
+      background: #2a121e;
+      border: 2px solid #e91e63;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 350px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+    }
+    h1 { color: #e91e63; font-size: 1.5rem; margin-bottom: 20px; }
+    .type-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .truth { background: #9c27b0; }
+    .dare { background: #e91e63; }
+    .content { font-size: 1.2rem; min-height: 90px; display: flex; align-items: center; justify-content: center; line-height: 1.5; }
+    .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    .btn-truth { background: #9c27b0; }
+    .btn-dare { background: #e91e63; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🔥 משחק זוגי</h1>
+    <div id="tag" class="type-tag truth">בחרו סוג</div>
+    <div id="display" class="content">לחצו על אחד הלחצנים להתחלת המשחק</div>
+    <div class="btn-group">
+      <button class="btn-truth" onclick="nextCard('truth')">אמת 💬</button>
+      <button class="btn-dare" onclick="nextCard('dare')">חובה 💋</button>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      truth: [
+        "מהו הזיכרון הסקסי או המרגש ביותר שיש לך מהזמן שלנו יחד?",
+        "איפה הכי נעים לך שנוגעים בך כשרוצים לעורר אותך?",
+        "מהי פנטזיה קטנה שעוד לא יצא לנו להגשים?",
+        "איזה פריט לבוש או מראה שלי הכי מעורר אותך?",
+        "מה הדבר החושני ביותר שאני עושה בלי לשים לב בכלל?"
+      ],
+      dare: [
+        "נשיקה איטית ומתמשכת בלבד (לפחות 30 שניות) בלי לגעת עם הידיים.",
+        "לחש/י באוזן של בן/בת הזוג שלושה דברים שאת/ה אוהב/ת בגוף שלו/ה.",
+        "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר במשך דקה.",
+        "הסר/י פריט לבוש אחד לפי בחירת בן/בת הזוג.",
+        "בחר/י קטע מסוים בגוף של בן/בת הזוג ונשק/י אותו במיקוד במשך דקה שלמה."
+      ]
+    };
+
+    function nextCard(type) {
+      const tag = document.getElementById('tag');
+      const display = document.getElementById('display');
+      
+      const list = data[type];
+      const randomText = list[Math.floor(Math.random() * list.length)];
+
+      tag.textContent = type === 'truth' ? 'אמת 💬' : 'חובה 💋';
+      tag.className = `type-tag ${type}`;
+      display.textContent = randomText;
+    }
+  </script>
+
+</body>
+</html>
