@@ -106,7 +106,7 @@
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 380px;
+      height: 400px;
       margin-bottom: 16px;
     }
 
@@ -197,43 +197,53 @@
     .badge.truth { background: rgba(255, 42, 75, 0.25); border: 1px solid rgba(255, 75, 140, 0.5); color: #ffb3c1; }
     .badge.dare { background: rgba(255, 75, 43, 0.25); border: 1px solid rgba(255, 75, 43, 0.5); color: #ffd1b3; }
 
-    /* Drawing Animation Container */
+    /* Detailed Illustration Box */
     .anim-box {
       width: 100%;
-      height: 110px;
+      height: 130px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 8px 0;
+      margin: 6px 0;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      border: 1px dashed rgba(255, 117, 140, 0.25);
     }
 
     .anim-box svg {
-      width: 100px;
-      height: 100px;
+      width: 110px;
+      height: 110px;
     }
 
-    @keyframes pulseStick {
-      0% { transform: scale(0.98) rotate(-2deg); }
-      50% { transform: scale(1.04) rotate(2deg); }
-      100% { transform: scale(0.98) rotate(-2deg); }
+    /* Keyframe Animations */
+    @keyframes moveLips {
+      0%, 100% { transform: translateX(0) scale(1); }
+      50% { transform: translateX(4px) scale(1.05); }
     }
 
-    @keyframes drawHeart {
-      0% { opacity: 0.2; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-5px); }
-      100% { opacity: 0.2; transform: translateY(0); }
+    @keyframes massageHand {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(8deg); }
     }
 
-    .animated-drawing {
-      animation: pulseStick 2.5s infinite ease-in-out;
+    @keyframes embraceMove {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
-    .pulse-heart {
-      animation: drawHeart 1.5s infinite ease-in-out;
+    @keyframes strokePath {
+      0% { stroke-dashoffset: 50; }
+      50% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 50; }
     }
+
+    .anim-kiss { animation: moveLips 1.8s infinite ease-in-out; }
+    .anim-massage { animation: massageHand 1.6s infinite ease-in-out; }
+    .anim-hug { animation: embraceMove 2s infinite ease-in-out; }
+    .anim-stroke { stroke-dasharray: 50; animation: strokePath 2s infinite linear; }
 
     .card-text {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 600;
       line-height: 1.45;
       color: #ffffff;
@@ -314,10 +324,8 @@
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           
-          <!-- Drawing Animation Area -->
-          <div class="anim-box" id="animBox">
-            <!-- Animated SVG Drawing will load here -->
-          </div>
+          <!-- Detailed SVG Animation Box -->
+          <div class="anim-box" id="animBox"></div>
 
           <div id="cardText" class="card-text">טוען...</div>
         </div>
@@ -342,47 +350,66 @@
     let isSpinning = false;
     let coinRotation = 0;
 
-    // Simple Stick-Figure Animations in SVG
+    // Detailed SVG Animations depicting exact actions
     const svgAnimations = {
       kiss: `
-        <svg viewBox="0 0 100 100" class="animated-drawing">
-          <!-- Person 1 -->
-          <circle cx="35" cy="35" r="10" stroke="#ff758c" stroke-width="3" fill="none"/>
-          <path d="M35,45 L35,75 M35,55 L20,65 M35,75 L25,95 M35,75 L45,95" stroke="#ff758c" stroke-width="3" stroke-linecap="round"/>
-          <!-- Person 2 -->
-          <circle cx="65" cy="35" r="10" stroke="#ff4b5c" stroke-width="3" fill="none"/>
-          <path d="M65,45 L65,75 M65,55 L80,65 M65,75 L55,95 M65,75 L75,95" stroke="#ff4b5c" stroke-width="3" stroke-linecap="round"/>
-          <!-- Kiss Hearts -->
-          <path class="pulse-heart" d="M50,28 Q50,22 45,22 Q40,22 40,27 Q40,32 50,38 Q60,32 60,27 Q60,22 55,22 Q50,22 50,28 Z" fill="#ff2a4b"/>
+        <svg viewBox="0 0 100 100">
+          <!-- Face Profiles Kissing -->
+          <path d="M 25,25 C 25,40 38,45 42,50 C 38,55 25,60 25,75" fill="none" stroke="#ff758c" stroke-width="4" stroke-linecap="round"/>
+          <path class="anim-kiss" d="M 75,25 C 75,40 62,45 58,50 C 62,55 75,60 75,75" fill="none" stroke="#ff2a4b" stroke-width="4" stroke-linecap="round"/>
+          <!-- Lips Detail -->
+          <path d="M 42,48 Q 46,46 50,50 Q 54,46 58,48" stroke="#ff2a4b" stroke-width="3" fill="none"/>
+          <!-- Hearts -->
+          <circle cx="50" cy="30" r="4" fill="#ff758c" class="anim-hug"/>
+          <circle cx="50" cy="20" r="2.5" fill="#ff2a4b" class="anim-hug"/>
+        </svg>
+      `,
+      massage: `
+        <svg viewBox="0 0 100 100">
+          <!-- Back Contour -->
+          <path d="M 20,70 Q 50,60 80,70 Q 75,45 70,30" fill="none" stroke="#ff758c" stroke-width="4" stroke-linecap="round"/>
+          <!-- Hands Massaging -->
+          <g class="anim-massage">
+            <path d="M 40,42 C 45,35 55,35 60,42 C 55,48 45,48 40,42 Z" fill="#ff2a4b" opacity="0.8"/>
+            <path d="M 35,42 Q 25,38 20,45" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Pressure Rays -->
+          <line x1="50" y1="28" x2="50" y2="20" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="38" y1="32" x2="32" y2="26" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="62" y1="32" x2="68" y2="26" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `,
+      stroke: `
+        <svg viewBox="0 0 100 100">
+          <!-- Body Outline (Arm/Thigh) -->
+          <path d="M 15,60 Q 50,55 85,60" stroke="#ff758c" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Stroking Hand Path -->
+          <path class="anim-stroke" d="M 25,48 Q 50,43 75,48" stroke="#ff2a4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Hand Icon Moving -->
+          <g class="anim-massage">
+            <path d="M 45,35 Q 50,25 55,35 Q 50,40 45,35" fill="#ff2a4b"/>
+          </g>
         </svg>
       `,
       hug: `
-        <svg viewBox="0 0 100 100" class="animated-drawing">
-          <circle cx="45" cy="35" r="10" stroke="#ff758c" stroke-width="3" fill="none"/>
-          <circle cx="55" cy="35" r="10" stroke="#ff4b5c" stroke-width="3" fill="none"/>
-          <!-- Embracing Arms -->
-          <path d="M45,45 L45,80 M45,55 C60,50 65,65 50,70" stroke="#ff758c" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M55,45 L55,80 M55,55 C40,50 35,65 50,70" stroke="#ff4b5c" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path class="pulse-heart" d="M50,20 Q50,15 46,15 Q42,15 42,19 Q42,23 50,27 Q58,23 58,19 Q58,15 54,15 Q50,15 50,20 Z" fill="#ff758c"/>
+        <svg viewBox="0 0 100 100" class="anim-hug">
+          <!-- Two Embracing Silhouettes -->
+          <circle cx="38" cy="30" r="10" fill="#ff758c"/>
+          <circle cx="62" cy="30" r="10" fill="#ff2a4b"/>
+          <!-- Interlocking Arms -->
+          <path d="M 28,50 C 28,75 45,80 50,80 C 55,80 72,75 72,50" fill="none" stroke="#ff758c" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 35,55 C 45,65 55,65 65,55" fill="none" stroke="#ff2a4b" stroke-width="5" stroke-linecap="round"/>
         </svg>
       `,
-      touch: `
-        <svg viewBox="0 0 100 100" class="animated-drawing">
-          <!-- Person Lying/Sitting -->
-          <circle cx="30" cy="40" r="10" stroke="#ff758c" stroke-width="3" fill="none"/>
-          <path d="M30,50 L30,80 M30,80 L50,80" stroke="#ff758c" stroke-width="3" stroke-linecap="round"/>
-          <!-- Hand Stroking -->
-          <path d="M70,30 Q50,45 35,52" stroke="#ff4b5c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <path class="pulse-heart" d="M35,42 Q35,37 31,37 Q27,37 27,41 Q27,45 35,49 Q43,45 43,41 Q43,37 39,37 Q35,37 35,42 Z" fill="#ff2a4b"/>
-        </svg>
-      `,
-      intimate: `
-        <svg viewBox="0 0 100 100" class="animated-drawing">
-          <circle cx="40" cy="30" r="10" stroke="#ff4b5c" stroke-width="3" fill="none"/>
-          <circle cx="60" cy="40" r="10" stroke="#ff758c" stroke-width="3" fill="none"/>
-          <path d="M40,40 L40,75 M40,50 L60,50" stroke="#ff4b5c" stroke-width="3" stroke-linecap="round"/>
-          <path d="M60,50 L60,85 M60,60 L40,65" stroke="#ff758c" stroke-width="3" stroke-linecap="round"/>
-          <text x="42" y="22" font-size="16" class="pulse-heart">😈</text>
+      whisper: `
+        <svg viewBox="0 0 100 100">
+          <!-- Head / Ear -->
+          <circle cx="40" cy="45" r="16" fill="none" stroke="#ff758c" stroke-width="4"/>
+          <path d="M 38,40 Q 43,45 38,50" stroke="#ff758c" stroke-width="3" fill="none"/>
+          <!-- Whispering Lips -->
+          <path class="anim-kiss" d="M 70,42 Q 60,45 70,48" stroke="#ff2a4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Sound Waves -->
+          <path d="M 54,38 Q 57,45 54,52" stroke="#ff758c" stroke-width="2.5" fill="none" class="anim-hug"/>
         </svg>
       `
     };
@@ -584,12 +611,14 @@
     function selectAnimation(text) {
       if (text.includes("נשיקה") || text.includes("לנשק") || text.includes("שפתיים")) {
         return svgAnimations.kiss;
+      } else if (text.includes("עיסוי") || text.includes("עסה")) {
+        return svgAnimations.massage;
+      } else if (text.includes("לחש") || text.includes("אוזן")) {
+        return svgAnimations.whisper;
       } else if (text.includes("חיבוק") || text.includes("תפוס")) {
         return svgAnimations.hug;
-      } else if (text.includes("ליטוף") || text.includes("עיסוי") || text.includes("לטף")) {
-        return svgAnimations.touch;
       } else {
-        return svgAnimations.intimate;
+        return svgAnimations.stroke;
       }
     }
 
