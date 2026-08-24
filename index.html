@@ -34,16 +34,6 @@
       position: relative;
     }
 
-    .bg-svg-pattern {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.25;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 100 100'%3E%3Cpath d='M20,20 Q25,10 30,20 T40,20' stroke='%23ff4b5c' stroke-width='2' fill='none'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ff2a4b'/%3E%3Ccircle cx='35' cy='20' r='5' fill='%23ff2a4b'/%3E%3Ctext x='70' y='35' font-size='28'%3E😈%3E/text%3E%3Ctext x='15' y='85' font-size='28'%3E⛓️%3E/text%3E%3Ctext x='70' y='85' font-size='28'%3E🕯️%3E/text%3E%3Cpath d='M75,15 L85,30 L70,25 Z' fill='%23ff758c'/%3E%3C/svg%3E");
-      background-size: 160px 160px;
-    }
-
     .container {
       width: 100%;
       max-width: 380px;
@@ -83,7 +73,6 @@
       margin-bottom: 16px;
       border: 1px solid rgba(255, 75, 92, 0.35);
       text-align: center;
-      backdrop-filter: blur(5px);
     }
 
     .progress-bar-bg {
@@ -106,7 +95,7 @@
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 400px;
+      height: 420px;
       margin-bottom: 16px;
     }
 
@@ -133,7 +122,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px;
+      padding: 18px;
       border: 1.5px solid rgba(255, 75, 92, 0.45);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
     }
@@ -188,7 +177,7 @@
 
     .badge {
       display: inline-flex;
-      padding: 5px 14px;
+      padding: 4px 14px;
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 800;
@@ -197,50 +186,51 @@
     .badge.truth { background: rgba(255, 42, 75, 0.25); border: 1px solid rgba(255, 75, 140, 0.5); color: #ffb3c1; }
     .badge.dare { background: rgba(255, 75, 43, 0.25); border: 1px solid rgba(255, 75, 43, 0.5); color: #ffd1b3; }
 
-    /* Detailed Illustration Box */
+    /* Visual Demo Container */
     .anim-box {
       width: 100%;
-      height: 130px;
+      height: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px 0;
-      background: rgba(0, 0, 0, 0.2);
+      margin: 8px 0;
+      background: rgba(0, 0, 0, 0.35);
       border-radius: 16px;
-      border: 1px dashed rgba(255, 117, 140, 0.25);
+      border: 1px stroke rgba(255, 117, 140, 0.3);
+      overflow: hidden;
+      position: relative;
     }
 
     .anim-box svg {
-      width: 110px;
-      height: 110px;
+      width: 120px;
+      height: 120px;
     }
 
-    /* Keyframe Animations */
-    @keyframes moveLips {
-      0%, 100% { transform: translateX(0) scale(1); }
-      50% { transform: translateX(4px) scale(1.05); }
+    /* Clear Visual Keyframe Animations */
+    @keyframes lipMove {
+      0%, 100% { transform: scale(1) translateX(0); }
+      50% { transform: scale(1.1) translateX(-6px); }
     }
 
-    @keyframes massageHand {
+    @keyframes handRub {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(8deg); }
+      50% { transform: translateY(-8px) rotate(10deg); }
     }
 
-    @keyframes embraceMove {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+    @keyframes neckKiss {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-5px, 3px); }
     }
 
-    @keyframes strokePath {
-      0% { stroke-dashoffset: 50; }
-      50% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 50; }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.15); opacity: 1; }
     }
 
-    .anim-kiss { animation: moveLips 1.8s infinite ease-in-out; }
-    .anim-massage { animation: massageHand 1.6s infinite ease-in-out; }
-    .anim-hug { animation: embraceMove 2s infinite ease-in-out; }
-    .anim-stroke { stroke-dasharray: 50; animation: strokePath 2s infinite linear; }
+    .act-kiss { animation: lipMove 1.5s infinite ease-in-out; }
+    .act-rub { animation: handRub 1.4s infinite ease-in-out; }
+    .act-neck { animation: neckKiss 1.6s infinite ease-in-out; }
+    .act-heart { animation: pulseHeart 1.2s infinite ease-in-out; transform-origin: center; }
 
     .card-text {
       font-size: 0.95rem;
@@ -292,8 +282,6 @@
 </head>
 <body>
 
-  <div class="bg-svg-pattern"></div>
-
   <div class="container">
     <div class="header">
       <h1>אמת או חובה 😈</h1>
@@ -324,7 +312,7 @@
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           
-          <!-- Detailed SVG Animation Box -->
+          <!-- Explicit Visual Graphic Box -->
           <div class="anim-box" id="animBox"></div>
 
           <div id="cardText" class="card-text">טוען...</div>
@@ -350,66 +338,83 @@
     let isSpinning = false;
     let coinRotation = 0;
 
-    // Detailed SVG Animations depicting exact actions
-    const svgAnimations = {
-      kiss: `
+    // High-Clarity Task-Specific Illustrations
+    const taskIllustrations = {
+      lipKiss: `
         <svg viewBox="0 0 100 100">
-          <!-- Face Profiles Kissing -->
-          <path d="M 25,25 C 25,40 38,45 42,50 C 38,55 25,60 25,75" fill="none" stroke="#ff758c" stroke-width="4" stroke-linecap="round"/>
-          <path class="anim-kiss" d="M 75,25 C 75,40 62,45 58,50 C 62,55 75,60 75,75" fill="none" stroke="#ff2a4b" stroke-width="4" stroke-linecap="round"/>
-          <!-- Lips Detail -->
-          <path d="M 42,48 Q 46,46 50,50 Q 54,46 58,48" stroke="#ff2a4b" stroke-width="3" fill="none"/>
-          <!-- Hearts -->
-          <circle cx="50" cy="30" r="4" fill="#ff758c" class="anim-hug"/>
-          <circle cx="50" cy="20" r="2.5" fill="#ff2a4b" class="anim-hug"/>
+          <text x="50" y="22" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">נשיקה בשפתיים</text>
+          <!-- Left Lips -->
+          <path d="M 25,45 Q 35,38 43,48 Q 35,58 25,50 Z" fill="#ff4b5c"/>
+          <!-- Right Lips Moving -->
+          <g class="act-kiss">
+            <path d="M 75,45 Q 65,38 57,48 Q 65,58 75,50 Z" fill="#ff2a4b"/>
+          </g>
+          <!-- Sparkles/Hearts -->
+          <path class="act-heart" d="M 50,32 Q 50,26 46,26 Q 42,26 42,30 Q 42,34 50,40 Q 58,34 58,30 Q 58,26 54,26 Q 50,26 50,32 Z" fill="#ff758c"/>
+        </svg>
+      `,
+      neckKiss: `
+        <svg viewBox="0 0 100 100">
+          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">נשיקה בצוואר</text>
+          <!-- Neck Profile -->
+          <path d="M 35,25 Q 38,50 30,85 M 55,25 Q 58,50 65,85" stroke="#ff758c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Lips Kissing Neck -->
+          <g class="act-neck">
+            <path d="M 62,50 Q 52,43 47,52 Q 52,60 62,54 Z" fill="#ff2a4b"/>
+          </g>
         </svg>
       `,
       massage: `
         <svg viewBox="0 0 100 100">
+          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">עיסוי מפנק</text>
           <!-- Back Contour -->
-          <path d="M 20,70 Q 50,60 80,70 Q 75,45 70,30" fill="none" stroke="#ff758c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 20,75 Q 50,65 80,75" stroke="#ff758c" stroke-width="5" fill="none" stroke-linecap="round"/>
           <!-- Hands Massaging -->
-          <g class="anim-massage">
-            <path d="M 40,42 C 45,35 55,35 60,42 C 55,48 45,48 40,42 Z" fill="#ff2a4b" opacity="0.8"/>
-            <path d="M 35,42 Q 25,38 20,45" stroke="#ff2a4b" stroke-width="3" stroke-linecap="round"/>
+          <g class="act-rub">
+            <ellipse cx="42" cy="52" rx="10" ry="6" fill="#ff2a4b"/>
+            <ellipse cx="58" cy="52" rx="10" ry="6" fill="#ff2a4b"/>
           </g>
-          <!-- Pressure Rays -->
-          <line x1="50" y1="28" x2="50" y2="20" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="38" y1="32" x2="32" y2="26" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="62" y1="32" x2="68" y2="26" stroke="#ff758c" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-      `,
-      stroke: `
-        <svg viewBox="0 0 100 100">
-          <!-- Body Outline (Arm/Thigh) -->
-          <path d="M 15,60 Q 50,55 85,60" stroke="#ff758c" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <!-- Stroking Hand Path -->
-          <path class="anim-stroke" d="M 25,48 Q 50,43 75,48" stroke="#ff2a4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- Hand Icon Moving -->
-          <g class="anim-massage">
-            <path d="M 45,35 Q 50,25 55,35 Q 50,40 45,35" fill="#ff2a4b"/>
-          </g>
+          <text x="50" y="42" font-size="12" class="act-heart" text-anchor="middle">✨</text>
         </svg>
       `,
       hug: `
-        <svg viewBox="0 0 100 100" class="anim-hug">
-          <!-- Two Embracing Silhouettes -->
-          <circle cx="38" cy="30" r="10" fill="#ff758c"/>
-          <circle cx="62" cy="30" r="10" fill="#ff2a4b"/>
-          <!-- Interlocking Arms -->
-          <path d="M 28,50 C 28,75 45,80 50,80 C 55,80 72,75 72,50" fill="none" stroke="#ff758c" stroke-width="6" stroke-linecap="round"/>
-          <path d="M 35,55 C 45,65 55,65 65,55" fill="none" stroke="#ff2a4b" stroke-width="5" stroke-linecap="round"/>
+        <svg viewBox="0 0 100 100">
+          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">חיבוק הדוק</text>
+          <circle cx="38" cy="38" r="9" fill="#ff758c"/>
+          <circle cx="62" cy="38" r="9" fill="#ff2a4b"/>
+          <g class="act-heart">
+            <path d="M 28,55 C 28,80 72,80 72,55" stroke="#ff2a4b" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `,
+      touch: `
+        <svg viewBox="0 0 100 100">
+          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">ליטוף עדין</text>
+          <!-- Body Line -->
+          <path d="M 20,65 Q 50,55 80,65" stroke="#ff758c" stroke-width="4" fill="none"/>
+          <!-- Hand Stroking -->
+          <g class="act-rub">
+            <path d="M 40,48 C 45,38 55,38 60,48 Z" fill="#ff2a4b"/>
+          </g>
         </svg>
       `,
       whisper: `
         <svg viewBox="0 0 100 100">
-          <!-- Head / Ear -->
-          <circle cx="40" cy="45" r="16" fill="none" stroke="#ff758c" stroke-width="4"/>
-          <path d="M 38,40 Q 43,45 38,50" stroke="#ff758c" stroke-width="3" fill="none"/>
-          <!-- Whispering Lips -->
-          <path class="anim-kiss" d="M 70,42 Q 60,45 70,48" stroke="#ff2a4b" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- Sound Waves -->
-          <path d="M 54,38 Q 57,45 54,52" stroke="#ff758c" stroke-width="2.5" fill="none" class="anim-hug"/>
+          <text x="50" y="20" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">לחישה באוזן</text>
+          <!-- Ear -->
+          <path d="M 35,35 C 45,35 45,65 35,65 C 30,65 30,35 35,35 Z" stroke="#ff758c" stroke-width="3" fill="none"/>
+          <!-- Lips Whispering -->
+          <g class="act-kiss">
+            <path d="M 70,45 Q 58,48 50,50 Q 58,52 70,55 Z" fill="#ff2a4b"/>
+          </g>
+          <text x="44" y="32" font-size="10" fill="#ff758c" class="act-heart">💬</text>
+        </svg>
+      `,
+      talk: `
+        <svg viewBox="0 0 100 100">
+          <text x="50" y="22" font-size="10" fill="#ff758c" text-anchor="middle" font-weight="bold">שאלת אמת</text>
+          <circle cx="50" cy="55" r="22" fill="none" stroke="#ff758c" stroke-width="3"/>
+          <text x="50" y="63" font-size="22" fill="#ff2a4b" text-anchor="middle" font-weight="bold" class="act-heart">?</text>
         </svg>
       `
     };
@@ -466,7 +471,7 @@
         ],
         dare: [
           "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר והחזה שלו/ה במשך דקה.",
-          "הסר/י פריט לבוש אחד מגופך (או מגוף בן/בת הזוג) באיטיות רבה לפי בחירת בן/בת הזוג.",
+          "הסר/י פריט לבוש אחד מגופך (או מגוף בן/בת הזוג) באיטיות רבה לפיבחירת בן/בת הזוג.",
           "תן/י נשיקה רכה, איטית ועמוקה בכל מקום בגוף של בן/בת הזוג – פרט לשפתיים.",
           "העבר/י נשיקות איטיות ולא ממהרות לאורך כל הזרוע של בן/בת הזוג, מהכתף ועד קצות האצבעות.",
           "נשק/י את הבטן החשופה של בן/בת הזוג במעגלים איטיים במשך דקה שלמה תוך ליטוף המותניים.",
@@ -608,17 +613,20 @@
       }
     }
 
-    function selectAnimation(text) {
-      if (text.includes("נשיקה") || text.includes("לנשק") || text.includes("שפתיים")) {
-        return svgAnimations.kiss;
+    // Precise Text-to-Graphic Mapping
+    function selectIllustration(text, type) {
+      if (type === 'truth') return taskIllustrations.talk;
+
+      if (text.includes("צוואר") || text.includes("אוזן")) {
+        return text.includes("לחש") ? taskIllustrations.whisper : taskIllustrations.neckKiss;
+      } else if (text.includes("שפתיים") || text.includes("נשיקה איטית") || text.includes("נשק/י")) {
+        return taskIllustrations.lipKiss;
       } else if (text.includes("עיסוי") || text.includes("עסה")) {
-        return svgAnimations.massage;
-      } else if (text.includes("לחש") || text.includes("אוזן")) {
-        return svgAnimations.whisper;
-      } else if (text.includes("חיבוק") || text.includes("תפוס")) {
-        return svgAnimations.hug;
+        return taskIllustrations.massage;
+      } else if (text.includes("חיבוק") || text.includes("תפוס/י")) {
+        return taskIllustrations.hug;
       } else {
-        return svgAnimations.stroke;
+        return taskIllustrations.touch;
       }
     }
 
@@ -655,7 +663,7 @@
       const animBox = document.getElementById('animBox');
 
       cardText.textContent = randomText;
-      animBox.innerHTML = selectAnimation(randomText);
+      animBox.innerHTML = selectIllustration(randomText, type);
 
       if (type === 'truth') {
         badge.textContent = 'אמת 💬';
