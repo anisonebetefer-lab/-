@@ -3,270 +3,771 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>משחק אמת או חובה</title>
+  <title>אמת או חובה 😈 Anime Stick Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mplus+1p:wght@700;800;900&family=Assistant:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-color: #121212;
-      --card-bg: #1e1e1e;
-      --accent: #ff4081;
-      --accent-truth: #00e676;
-      --text: #ffffff;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text);
-      margin: 0;
-      padding: 20px;
+      font-family: 'Assistant', sans-serif;
+      background: #090008;
+      background-image: 
+        radial-gradient(circle at 50% 30%, rgba(255, 42, 109, 0.25) 0%, transparent 70%),
+        radial-gradient(circle at 80% 80%, rgba(5, 217, 232, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, #0d0012 0%, #030005 100%);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       min-height: 100vh;
-      box-sizing: border-box;
+      padding: 16px;
+      overflow-x: hidden;
     }
 
     .container {
-      max-width: 500px;
       width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .header {
+      margin-bottom: 10px;
       text-align: center;
     }
 
-    /* מסך סיבוב בקבוק */
-    #bottle-screen {
-      margin-top: 40px;
+    .header h1 {
+      font-family: 'Mplus 1p', 'Assistant', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #ff2a6d, #ff758c, #05d9e8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
     }
 
-    .bottle-container {
-      width: 150px;
-      height: 150px;
-      margin: 30px auto;
+    .stage-badge {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #05d9e8;
+      text-shadow: 0 0 8px rgba(5, 217, 232, 0.6);
+    }
+
+    /* --- מסך בקבוק --- */
+    #bottleScreen {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(20, 5, 25, 0.85);
+      border: 2px solid #ff2a6d;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(255, 42, 109, 0.35);
+      margin-top: 10px;
+    }
+
+    .bottle-box {
+      width: 140px;
+      height: 140px;
+      margin: 20px 0;
       position: relative;
     }
 
-    #bottle {
+    #bottleSvg {
       width: 100%;
       height: 100%;
       transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      filter: drop-shadow(0 0 10px #05d9e8);
     }
 
-    /* כרטיס המשימה */
-    .card {
-      background-color: var(--card-bg);
-      border-radius: 16px;
-      padding: 24px;
-      margin-top: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-      border: 2px solid #333;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-weight: bold;
+    .bottle-result {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #05d9e8;
+      min-height: 30px;
+      text-align: center;
       margin-bottom: 15px;
+      text-shadow: 0 0 8px #05d9e8;
     }
 
-    .tag.truth { background-color: rgba(0, 230, 118, 0.2); color: var(--accent-truth); }
-    .tag.dare { background-color: rgba(255, 64, 129, 0.2); color: var(--accent); }
+    /* --- סיימנו מסך בקבוק --- */
 
-    /* טיימר */
-    .timer-box {
-      margin-top: 20px;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.05);
+    .progress-box {
+      width: 100%;
+      background: rgba(20, 5, 25, 0.85);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(255, 42, 109, 0.4);
+      box-shadow: 0 0 12px rgba(255, 42, 109, 0.2);
+      text-align: center;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 3%;
+      background: linear-gradient(90deg, #ff2a6d, #05d9e8);
+      transition: width 0.4s ease;
+      box-shadow: 0 0 10px #ff2a6d;
+    }
+
+    .card-wrapper {
+      perspective: 1000px;
+      width: 100%;
+      height: 470px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 20px;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border: 2px solid #ff2a6d;
+      box-shadow: 0 0 25px rgba(255, 42, 109, 0.35), inset 0 0 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .card-front {
+      background: linear-gradient(150deg, #1f031b, #0a000d);
+      justify-content: center;
+    }
+
+    .coin-container {
+      width: 100px;
+      height: 100px;
+      perspective: 1000px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .coin {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+      border-radius: 50%;
+    }
+
+    .coin-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 3px solid #05d9e8;
+      box-shadow: 0 0 20px rgba(5, 217, 232, 0.8);
+    }
+
+    .coin-heads { background: linear-gradient(135deg, #ff2a6d, #800033); color: #fff; }
+    .coin-tails { background: linear-gradient(135deg, #05d9e8, #005662); color: #fff; transform: rotateY(180deg); }
+    .coin-side span { font-size: 2.2rem; }
+    .coin-side label { font-size: 0.75rem; margin-top: 2px; }
+
+    .card-back {
+      background: linear-gradient(150deg, #260222, #0d0012);
+      transform: rotateY(180deg);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .badge.truth { background: rgba(5, 217, 232, 0.2); border: 1.5px solid #05d9e8; color: #05d9e8; text-shadow: 0 0 8px #05d9e8; }
+    .badge.dare { background: rgba(255, 42, 109, 0.2); border: 1.5px solid #ff2a6d; color: #ff2a6d; text-shadow: 0 0 8px #ff2a6d; }
+
+    /* Animated Graphic Display Box */
+    .anim-box {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 42, 109, 0.4);
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+    }
+
+    .anim-box svg {
+      width: 130px;
+      height: 130px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes stickKiss {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-6px) rotate(-3deg); }
+    }
+    .stick-right-kiss { animation: stickKiss 1.2s infinite ease-in-out; transform-origin: bottom center; }
+
+    @keyframes heartBurst {
+      0%, 100% { transform: scale(0.8); opacity: 0.6; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .anime-heart-burst { animation: heartBurst 0.9s infinite ease-in-out; transform-origin: 56px 36px; }
+
+    @keyframes massageRub {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+    .hand-rub-1 { animation: massageRub 0.6s infinite ease-in-out; }
+    .hand-rub-2 { animation: massageRub 0.6s infinite ease-in-out 0.3s; }
+
+    @keyframes whisperPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .whisper-pulse { animation: whisperPulse 1.4s infinite ease-in-out; }
+
+    @keyframes touchCaress {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(6px) rotate(4deg); }
+    }
+    .stick-touch-hand { animation: touchCaress 1.5s infinite ease-in-out; }
+
+    @keyframes questionPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #05d9e8); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 10px #05d9e8); }
+    }
+    .pulse-question { animation: questionPulse 1.2s infinite ease-in-out; transform-origin: center; }
+
+    .card-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Timer Box Inside Card */
+    .timer-container {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(5, 217, 232, 0.4);
       border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      margin-top: 4px;
     }
 
     .timer-display {
-      font-size: 2.5rem;
-      font-weight: bold;
-      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 900;
       color: #ffeb3b;
-      margin: 10px 0;
+      font-family: monospace;
+      text-shadow: 0 0 8px rgba(255, 235, 59, 0.6);
     }
 
-    /* כפתורים */
-    button {
-      background-color: var(--accent);
-      color: white;
+    .btn-timer {
+      background: linear-gradient(135deg, #05d9e8, #007788);
       border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: bold;
+      padding: 5px 12px;
       border-radius: 8px;
+      color: #000;
+      font-weight: 800;
+      font-size: 0.8rem;
       cursor: pointer;
-      margin: 5px;
-      transition: opacity 0.2s;
     }
 
-    button:hover { opacity: 0.9; }
-    button:disabled { background-color: #555; cursor: not-allowed; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
 
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 15px rgba(255, 42, 109, 0.4);
+      transition: transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-coin { background: linear-gradient(135deg, #ff2a6d, #990033); }
+    .btn-choice { display: flex; gap: 10px; }
+    .btn-sub {
+      flex: 1; padding: 11px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 800; color: white;
+      background: rgba(255, 255, 255, 0.08); cursor: pointer;
+    }
+
+    .footer { margin-top: 10px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>אמת או חובה</h1>
-
-  <!-- שלב 1: סיבוב בקבוק -->
-  <div id="bottle-screen">
-    <p>לחצו על הכפתור כדי לגלות מי מתחיל!</p>
-    <div class="bottle-container">
-      <svg id="bottle" viewBox="0 0 100 100">
-        <!-- איור בקבוק שמצביע למעלה כברירת מחדל -->
-        <path d="M45 10 L55 10 L55 25 L65 40 L65 85 C65 90 60 95 50 95 C40 95 35 90 35 85 L35 40 L45 25 Z" fill="#ff4081" />
-      </svg>
+  <div class="container">
+    <div class="header">
+      <h1>אמת או חובה 😈</h1>
+      <div id="stageTitle" class="stage-badge">STAGE 1: 🌶️ CHILL</div>
     </div>
-    <p id="bottle-result" style="font-weight: bold; min-height: 24px;"></p>
-    <button id="spin-btn" onclick="spinBottle()">סובב את הבקבוק</button>
-    <button id="start-game-btn" class="hidden" onclick="startGame()">התחל משחק</button>
-  </div>
 
-  <!-- שלב 2: לוח המשחק -->
-  <div id="game-screen" class="hidden">
-    <div class="card">
-      <div id="card-tag" class="tag truth">אמת</div>
-      <h2 id="task-text">תוכן המשימה יופיע כאן</h2>
-      
-      <!-- אופציית הטיימר -->
-      <div class="timer-box">
-        <div>זמן למשימה: <span id="time-limit-label">60</span> שניות</div>
-        <div id="timer-display" class="timer-display">01:00</div>
-        <button id="start-timer-btn" onclick="startTimer()">התחל זמן</button>
+    <!-- 1. מסך בקבוק מסתובב -->
+    <div id="bottleScreen">
+      <div style="font-weight: 800; font-size: 1rem; color: #ff758c;">סובבו את הבקבוק למי שמחיל!</div>
+      <div class="bottle-box">
+        <svg id="bottleSvg" viewBox="0 0 100 100">
+          <path d="M45 10 L55 10 L55 25 L65 40 L65 85 C65 90 60 95 50 95 C40 95 35 90 35 85 L35 40 L45 25 Z" fill="#05d9e8" stroke="#ffffff" stroke-width="1.5"/>
+          <circle cx="50" cy="65" r="6" fill="#ff2a6d"/>
+        </svg>
+      </div>
+      <div id="bottleResult" class="bottle-result"></div>
+      <button class="btn btn-coin" id="spinBottleBtn" onclick="spinBottle()">🍾 סובב את הבקבוק</button>
+      <button class="btn btn-coin hidden" id="startGameBtn" style="background: linear-gradient(135deg, #05d9e8, #007788); color: #000;" onclick="enterGame()">🎮 התחל את המשחק</button>
+    </div>
+
+    <!-- 2. מסך המשחק הראשי -->
+    <div id="gameScreen" class="hidden" style="width: 100%;">
+      <div class="progress-box">
+        <span id="progressText" style="font-size: 0.85rem; opacity: 0.9;">מד חום: 3% (חימום)</span>
+        <div class="progress-bar-bg">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="card" id="card">
+          <!-- Front -->
+          <div class="card-face card-front">
+            <div class="coin-container" onclick="spinCoinAndDraw()">
+              <div class="coin" id="coin">
+                <div class="coin-side coin-heads"><span>💬</span><label>TRUTH</label></div>
+                <div class="coin-side coin-tails"><span>🔥</span><label>DARE</label></div>
+              </div>
+            </div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #05d9e8; text-shadow: 0 0 8px #05d9e8;">לחצו על המטבע לסחרור הגורל!</div>
+          </div>
+
+          <!-- Back -->
+          <div class="card-face card-back" id="cardBack">
+            <div id="badge" class="badge">אמת 💬</div>
+            
+            <!-- Animated Graphic Display Box -->
+            <div class="anim-box" id="animBox"></div>
+
+            <div id="cardText" class="card-text">טוען...</div>
+
+            <!-- Timer Module inside Card -->
+            <div class="timer-container">
+              <span id="timerDisplay" class="timer-display">01:00</span>
+              <button class="btn-timer" id="startTimerBtn" onclick="startTimer()">התחל זמן ⏱️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-coin" onclick="spinCoinAndDraw()">🪙 הטל/י מטבע תשוקה</button>
+        <div class="btn-choice">
+          <button class="btn-sub" onclick="drawCard('truth')">אמת 💬</button>
+          <button class="btn-sub" onclick="drawCard('dare')">חובה 🔥</button>
+        </div>
       </div>
     </div>
 
-    <div style="margin-top: 20px;">
-      <button onclick="nextTurn()">משימה הבאה</button>
-    </div>
+    <div class="footer">Anime Stick Edition ✨</div>
   </div>
-</div>
 
-<script>
-  // מאגר דוגמה למשימות (ניתן להרחיב)
-  const tasks = {
-    warmup: {
-      truth: [
-        { text: "מה הרושם הראשוני שהיה לך עליי?", time: 45 },
-        { text: "איזה תכונה אצלי אתה הכי מעריך?", time: 30 },
-        { text: "מה המאכל שאתה הכי אוהב שאני מכין/ה?", time: 30 }
-      ],
-      dare: [
-        { text: "תן מחמאה כנה וארוכה למשך 30 שניות רצופות", time: 30 }
-      ]
-    },
-    advanced: {
-      truth: [
-        { text: "מה הזיכרון הכי מצחיק של שנינו יחד?", time: 60 }
-      ],
-      dare: [
-        { text: "עשה עיסוי בכתפיים במשך דקה שלמה", time: 60 }
-      ]
-    }
-  };
+  <script>
+    let currentLevel = 1;
+    let cardCount = 0;
+    let isFlipped = false;
+    let isSpinning = false;
+    let coinRotation = 0;
+    let bottleRotation = 0;
+    let timerInterval = null;
+    let currentTaskTime = 60;
 
-  let currentStage = 'warmup'; // warmup / advanced
-  let timerInterval = null;
-  let timeRemaining = 0;
+    // --- 1. מנגנון הבקבוק המסתובב ---
+    function spinBottle() {
+      const bottle = document.getElementById('bottleSvg');
+      const spinBtn = document.getElementById('spinBottleBtn');
+      const resultText = document.getElementById('bottleResult');
 
-  // --- סיבוב הבקבוק ---
-  function spinBottle() {
-    const bottle = document.getElementById('bottle');
-    const spinBtn = document.getElementById('spin-btn');
-    const resultText = document.getElementById('bottle-result');
-    
-    spinBtn.disabled = true;
-    resultText.innerText = "";
+      spinBtn.disabled = true;
+      resultText.textContent = "";
 
-    // הגדרת כיוון אקראי: 0 = למעלה (שחקן 1), 180 = למטה (שחקן 2)
-    const isUp = Math.random() < 0.5;
-    const baseDegrees = isUp ? 0 : 180;
-    // 5 סיבובים שלמים (1800 מעלות) + הכיוון הנבחר
-    const totalRotation = 1800 + baseDegrees;
+      const isUp = Math.random() < 0.5;
+      const baseDeg = isUp ? 0 : 180;
+      bottleRotation += 1800 + baseDeg + (360 - (bottleRotation % 360));
 
-    bottle.style.transform = `rotate(${totalRotation}deg)`;
+      bottle.style.transform = `rotate(${bottleRotation}deg)`;
 
-    setTimeout(() => {
-      resultText.innerText = isUp ? "הבקבוק הצביע למעלה! (שחקן 1 מתחיל)" : "הבקבוק הצביע למטה! (שחקן 2 מתחיל)";
-      document.getElementById('start-game-btn').classList.remove('hidden');
-    }, 3000);
-  }
-
-  function startGame() {
-    document.getElementById('bottle-screen').classList.add('hidden');
-    document.getElementById('game-screen').classList.remove('hidden');
-    nextTurn();
-  }
-
-  // --- הופעת משימה ---
-  function nextTurn() {
-    clearInterval(timerInterval);
-    document.getElementById('start-timer-btn').disabled = false;
-
-    let type;
-    if (currentStage === 'warmup') {
-      // בחימום: 75% סיכוי לאמת, 25% לחובה
-      type = Math.random() < 0.75 ? 'truth' : 'dare';
-    } else {
-      // בשלבים מתקדמים: 50% / 50%
-      type = Math.random() < 0.5 ? 'truth' : 'dare';
+      setTimeout(() => {
+        resultText.textContent = isUp ? "⬆️ הבקבוק מצביע למעלה!" : "⬇️ הבקבוק מצביע למטה!";
+        spinBtn.classList.add('hidden');
+        document.getElementById('startGameBtn').classList.remove('hidden');
+      }, 3000);
     }
 
-    const pool = tasks[currentStage][type];
-    const selectedTask = pool[Math.floor(Math.random() * pool.length)];
+    function enterGame() {
+      document.getElementById('bottleScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+    }
 
-    // עדכון הממשק
-    const tagElem = document.getElementById('card-tag');
-    tagElem.innerText = type === 'truth' ? 'אמת' : 'חובה';
-    tagElem.className = `tag ${type}`;
-
-    document.getElementById('task-text').innerText = selectedTask.text;
-    
-    // הגדרת הטיימר
-    timeRemaining = selectedTask.time;
-    document.getElementById('time-limit-label').innerText = timeRemaining;
-    updateTimerDisplay(timeRemaining);
-  }
-
-  // --- מנגנון הטיימר ---
-  function updateTimerDisplay(seconds) {
-    const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const secs = (seconds % 60).toString().padStart(2, '0');
-    document.getElementById('timer-display').innerText = `${mins}:${secs}`;
-  }
-
-  function startTimer() {
-    document.getElementById('start-timer-btn').disabled = true;
-    
-    timerInterval = setInterval(() => {
-      timeRemaining--;
-      updateTimerDisplay(timeRemaining);
-
-      if (timeRemaining <= 0) {
-        clearInterval(timerInterval);
-        playAlert();
+    // --- 2. מחולל האיורים מבוסס ה-SVG ---
+    function getExactCardAnimation(text, type) {
+      if (type === 'truth') {
+        return `
+          <svg viewBox="0 0 120 120">
+            <path d="M0,0 L120,120 M120,0 L0,120" stroke="rgba(5,217,232,0.1)" stroke-width="1"/>
+            <g class="pulse-question">
+              <circle cx="60" cy="50" r="22" stroke="#05d9e8" stroke-width="3" fill="none"/>
+              <text x="60" y="58" font-size="24" fill="#ff2a6d" text-anchor="middle" font-weight="900">?</text>
+            </g>
+            <circle cx="35" cy="85" r="7" stroke="#05d9e8" stroke-width="2" fill="none"/>
+            <path d="M35,92 L35,110 M35,98 L25,108 M35,98 L45,108" stroke="#05d9e8" stroke-width="2"/>
+            <circle cx="85" cy="85" r="7" stroke="#ff2a6d" stroke-width="2" fill="none"/>
+            <path d="M85,92 L85,110 M85,98 L75,108 M85,98 L95,108" stroke="#ff2a6d" stroke-width="2"/>
+            <text x="60" y="114" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">שאלת אמת</text>
+          </svg>`;
       }
-    }, 1000);
-  }
 
-  function playAlert() {
-    // התראה קולית (צפצוף)
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // צליל לה (A4)
-    osc.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.8);
+      if (text.includes("שפתיים") || text.includes("נשיקה") || text.includes("נשק/י")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ff2a6d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path d="M0,0 L120,120 M120,0 L0,120 M60,0 L60,120" stroke="rgba(255,42,109,0.15)" stroke-width="1"/>
+            <g><circle cx="42" cy="45" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/><path d="M42,55 L42,85 M42,65 L28,80 M42,85 L30,110 M42,85 L52,110" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g class="stick-right-kiss">
+              <circle cx="70" cy="45" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <circle cx="66" cy="48" r="4" fill="url(#blush)"/>
+              <path d="M70,55 L70,85 M70,65 L84,80 M70,85 L58,110 M70,85 L82,110" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="anime-heart-burst"><path d="M56,36 Q56,30 51,30 Q46,30 46,35 Q46,40 56,47 Q66,40 66,35 Q66,30 61,30 Q56,30 56,36 Z" fill="#ff2a6d"/></g>
+            <text x="60" y="116" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">נשיקה לוהטת</text>
+          </svg>`;
+      }
 
-    // התראה ויזואלית
-    alert("הזמן נגמר!");
-  }
-</script>
+      if (text.includes("חיבוק") || text.includes("מאחור") || text.includes("אוזן") || text.includes("לחש/י")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <g><circle cx="50" cy="48" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/><path d="M50,58 L50,88 M50,88 L38,112 M50,88 L62,112" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g class="stick-hug-back">
+              <circle cx="62" cy="45" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M62,55 C40,58 40,73 50,71" stroke="#ff2a6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M62,55 L68,88 M68,88 L80,112" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="whisper-pulse">
+              <path d="M30,30 Q20,20 35,18 Q50,16 42,28 Z" fill="none" stroke="#05d9e8" stroke-width="1.5"/>
+              <text x="33" y="24" font-size="7" fill="#05d9e8" font-weight="bold">PSSST...</text>
+            </g>
+            <text x="60" y="116" font-size="8" fill="#ff2a6d" text-anchor="middle" font-weight="800">חיבוק ולחישה</text>
+          </svg>`;
+      }
+
+      if (text.includes("עיסוי") || text.includes("גב") || text.includes("כתפיים") || text.includes("עסה")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <g><circle cx="35" cy="65" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/><path d="M45,68 L90,68 M80,68 L95,88" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/></g>
+            <g>
+              <circle cx="65" cy="35" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M65,45 L65,58" stroke="#ff2a6d" stroke-width="2.5"/>
+              <path class="hand-rub-1" d="M65,50 L55,63" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="hand-rub-2" d="M65,50 L72,63" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="60" y="22" font-size="12" class="whisper-pulse" fill="#05d9e8" text-anchor="middle">✨</text>
+            <text x="60" y="116" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">עיסוי מפנק</text>
+          </svg>`;
+      }
+
+      if (text.includes("לטף/י") || text.includes("מגע") || text.includes("ירך") || text.includes("בטן")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <path d="M15,75 Q60,60 105,75" stroke="#05d9e8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g class="stick-touch-hand">
+              <circle cx="45" cy="38" r="9" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M45,47 L45,60 L60,65" stroke="#ff2a6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <text x="60" y="30" font-size="10" class="anime-heart-burst" fill="#ff2a6d" text-anchor="middle">💖</text>
+            <text x="60" y="116" font-size="8" fill="#ff2a6d" text-anchor="middle" font-weight="800">ליטוף עדין</text>
+          </svg>`;
+      }
+
+      return `
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="50" r="12" stroke="#05d9e8" stroke-width="2.5" fill="none"/>
+          <path d="M60,62 L60,92 M60,72 L45,57 M60,72 L75,57 M60,92 L48,112 M60,92 L72,112" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="60" y="30" font-size="14" fill="#ff2a6d" text-anchor="middle" class="pulse-question">🔥</text>
+        </svg>`;
+    }
+
+    const cardsData = {
+      1: {
+        truth: [
+          { text: "מהו הזיכרון הסקסי או המרגש ביותר שיש לך מהמפגשים הראשונים שלנו?", time: 45 },
+          { text: "איזה חלק בגוף שלי הכי מושך אותך ממבט ראשון?", time: 30 },
+          { text: "מהי המחמאה האינטימית שהכי היית רוצה לשמוע ממני הלילה?", time: 30 },
+          { text: "איפה בגוף הכי נעים לך שנוגעים בך כשרוצים להרגיע אותך?", time: 45 },
+          { text: "מה הדבר הראשון שעבר לך בראש כשראית אותי היום?", time: 30 },
+          { text: "איזה שיר או אווירה גורמים לך לחשוב עליי בקטע אינטימי?", time: 40 },
+          { text: "מה הפינה האהובה עליך ביותר בבית למפגש רומנטי ורגוע?", time: 30 },
+          { text: "איזה מבט שלי גורם לך להבין מיד שאני רוצה אותך?", time: 30 },
+          { text: "מהו הדבר הכי חמוד או סקסי שאני עושה בלי לשים לב בכלל?", time: 45 },
+          { text: "מהי מחווה קטנה שאני עושה שגורמת לך להתרגש כל פעם מחדש?", time: 40 }
+        ],
+        dare: [
+          { text: "תפוס/י את בן/בת הזוג בחיבוק הדוק מאחור, ולחש/י לו/לה באוזן במשך דקה שלמה כמה את/ה רוצה אותו/ה.", time: 60 },
+          { text: "תן/י לבן/בת הזוג נשיקה איטית ומתמשכת (45 שניות) בשפתיים בלי להשתמש בידיים בכלל.", time: 45 },
+          { text: "הנח/י את היד על הירך הפנימית של בן/בת הזוג ולטף/י אותה במעגלים קטנים מעל הבגד.", time: 60 },
+          { text: "עשה/י עיסוי מפנק בקרקפת ובצוואר האחורי של בן/בת הזוג במשך 90 שניות.", time: 90 },
+          { text: "הסתכל/י לבן/בת הזוג בעיניים ממרחק של סנטימטרים ספורים במשך 60 שניות בלי לשבור מבט.", time: 60 },
+          { text: "נשק/י את בן/בת הזוג 5 נשיקות רכות וממוקדות לאורך קו הלסת, מהאוזן ועד לסנטר.", time: 45 },
+          { text: "קח/י את כף היד של בן/בת הזוג ונשק/י כל אצבע בנפרד, באיטיות ועם מבט רצוף בעיניים.", time: 50 },
+          { text: "העבר/י את קצוות האצבעות בקלות רבה ובאיטיות לאורך הזרועות והגב של בן/בת הזוג.", time: 60 }
+        ]
+      },
+      2: {
+        truth: [
+          { text: "איזה פריט לבוש או הלבשה תחתונה שלי הכי מעוררים אותך?", time: 40 },
+          { text: "מהו המקום הכי לא שגרתי שהיית רוצה שנתנשק בו?", time: 45 },
+          { text: "איזה סוג של מגע גורם לך לנדודי שינה מרוב התרגשות?", time: 45 },
+          { text: "איזו תנוחה או זווית אהובה עליך ביותר כשאנחנו יחד?", time: 50 },
+          { text: "אם היית יכול/ה לבחור מקום אחד בגוף שאיגע בו עכשיו, איפה זה היה?", time: 30 }
+        ],
+        dare: [
+          { text: "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר והחזה במשך דקה.", time: 60 },
+          { text: "הסר/י פריט לבוש אחד מגופך (או מגוף בן/בת הזוג) באיטיות רבה.", time: 45 },
+          { text: "תן/י נשיקה רכה, איטית ועמוקה בכל מקום בגוף של בן/בת הזוג – פרט לשפתיים.", time: 60 },
+          { text: "נשק/י את הבטן החשופה של בן/בת הזוג במעגלים איטיים במשך דקה שלמה.", time: 60 },
+          { text: "עשה/י עיסוי חושני וממוקד בגב התחתון ובאזור האגן של בן/בת הזוג במשך 2 דקות.", time: 120 }
+        ]
+      }
+    };
+
+    const pulledIndices = {
+      1: { truth: [], dare: [] },
+      2: { truth: [], dare: [] }
+    };
+
+    // --- 3. הטלת מטבע דינמית עם 75% אמת בחימום ---
+    function spinCoinAndDraw() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const card = document.getElementById('card');
+      if (isFlipped) {
+        card.classList.remove('flipped');
+        isFlipped = false;
+      }
+
+      // בשלב החימום (1): 75% אמת, 25% חובה. בשלבים הבאים: 50/50
+      const truthChance = (currentLevel === 1) ? 0.75 : 0.50;
+      const isTruth = Math.random() < truthChance;
+
+      const coin = document.getElementById('coin');
+      const extraSpins = 1800;
+      const targetDeg = isTruth ? 0 : 180;
+      coinRotation += extraSpins + targetDeg + (360 - (coinRotation % 360));
+
+      coin.style.transform = `rotateY(${coinRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        drawCard(isTruth ? 'truth' : 'dare');
+      }, 1500);
+    }
+
+    function updateProgress() {
+      cardCount++;
+      if (cardCount >= 10) currentLevel = 2;
+
+      const stageTitle = document.getElementById('stageTitle');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+
+      let pct = Math.min(Math.round((cardCount / 20) * 100), 100);
+      progressFill.style.width = pct + '%';
+
+      if (currentLevel === 1) {
+        stageTitle.textContent = 'STAGE 1: 🌶️ CHILL';
+        progressText.textContent = `מד חום: ${pct}% (חימום - 75% אמת)`;
+      } else {
+        stageTitle.textContent = 'STAGE 2: 🔥 ECCHI TOUCH';
+        progressText.textContent = `מד חום: ${pct}% (מגע חושני!)`;
+      }
+    }
+
+    function getRandomCardObj(type) {
+      const activeKey = (currentLevel === 1) ? 1 : 2;
+      const fullList = cardsData[activeKey][type];
+      let usedList = pulledIndices[activeKey][type];
+
+      if (usedList.length >= fullList.length) {
+        pulledIndices[activeKey][type] = [];
+        usedList = [];
+      }
+
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * fullList.length);
+      } while (usedList.includes(randomIndex));
+
+      usedList.push(randomIndex);
+      return fullList[randomIndex];
+    }
+
+    // --- 4. מנגנון הטיימר ---
+    function resetTimer(seconds) {
+      clearInterval(timerInterval);
+      currentTaskTime = seconds;
+      updateTimerDisplay(seconds);
+      const btn = document.getElementById('startTimerBtn');
+      btn.disabled = false;
+      btn.textContent = 'התחל זמן ⏱️';
+    }
+
+    function updateTimerDisplay(seconds) {
+      const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const secs = (seconds % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+      const btn = document.getElementById('startTimerBtn');
+      btn.disabled = true;
+      btn.textContent = 'רץ... ⏳';
+
+      timerInterval = setInterval(() => {
+        currentTaskTime--;
+        updateTimerDisplay(currentTaskTime);
+
+        if (currentTaskTime <= 0) {
+          clearInterval(timerInterval);
+          playAlertSound();
+          alert("⏰ הזמן נגמר!");
+          btn.textContent = 'הסתיים 🔔';
+        }
+      }, 1000);
+    }
+
+    function playAlertSound() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+        osc.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.6);
+      } catch(e) {}
+    }
+
+    // --- 5. שליפת הקלף והצגתו ---
+    function drawCard(type) {
+      if (!isSpinning) {
+        updateProgress();
+      }
+
+      const cardObj = getRandomCardObj(type);
+
+      const card = document.getElementById('card');
+      const cardBack = document.getElementById('cardBack');
+      const badge = document.getElementById('badge');
+      const cardText = document.getElementById('cardText');
+      const animBox = document.getElementById('animBox');
+
+      cardText.textContent = cardObj.text;
+      animBox.innerHTML = getExactCardAnimation(cardObj.text, type);
+      resetTimer(cardObj.time);
+
+      if (type === 'truth') {
+        badge.textContent = 'TRUTH 💬';
+        badge.className = 'badge truth';
+        cardBack.style.borderColor = '#05d9e8';
+      } else {
+        badge.textContent = 'DARE 🔥';
+        badge.className = 'badge dare';
+        cardBack.style.borderColor = '#ff2a6d';
+      }
+
+      if (!isFlipped) {
+        card.classList.add('flipped');
+        isFlipped = true;
+      }
+    }
+  </script>
 
 </body>
 </html>
