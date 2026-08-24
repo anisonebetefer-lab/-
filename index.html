@@ -4,97 +4,387 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>משחק זוגי אינטימי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #1a0910;
-      color: #fff;
+      font-family: 'Assistant', system-ui, -apple-system, sans-serif;
+      background: #0f051d;
+      background: radial-gradient(circle at center, #240b36 0%, #0c0214 100%);
+      color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
       padding: 20px;
-      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header {
+      margin-bottom: 24px;
       text-align: center;
     }
-    .card {
-      background: #2a121e;
-      border: 2px solid #e91e63;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 350px;
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(45deg, #ff4b2b, #ff416c, #e91e63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #a29bfe;
+      opacity: 0.8;
+    }
+
+    .level-selector {
+      display: flex;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 30px;
+      margin-bottom: 20px;
       width: 100%;
-      box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    h1 { color: #e91e63; font-size: 1.5rem; margin-bottom: 20px; }
-    .type-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-    .truth { background: #9c27b0; }
-    .dare { background: #e91e63; }
-    .content { font-size: 1.2rem; min-height: 90px; display: flex; align-items: center; justify-content: center; line-height: 1.5; }
-    .btn-group { display: flex; gap: 10px; margin-top: 20px; }
-    button {
+
+    .level-btn {
       flex: 1;
-      padding: 12px;
+      padding: 8px 12px;
       border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
+      background: transparent;
+      color: #b2bec3;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .level-btn.active {
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+    }
+
+    /* Card Flip FX */
+    .card-wrapper {
+      perspective: 1000px;
+      width: 100%;
+      height: 320px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 24px;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    }
+
+    .card-front {
+      background: linear-gradient(145deg, #1c0a2a, #12051d);
+      color: #a29bfe;
+    }
+
+    .card-front .icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 10px rgba(233, 30, 99, 0.5));
+    }
+
+    .card-front .hint {
+      font-size: 1.1rem;
+      color: #dfe6e9;
+      font-weight: 600;
+    }
+
+    .card-back {
+      background: linear-gradient(145deg, #280e3b, #170724);
+      transform: rotateY(180deg);
+    }
+
+    .card-back.truth-bg {
+      border-color: rgba(156, 39, 176, 0.5);
+      box-shadow: 0 10px 30px rgba(156, 39, 176, 0.3);
+    }
+
+    .card-back.dare-bg {
+      border-color: rgba(233, 30, 99, 0.5);
+      box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      color: #dcdde1;
+    }
+
+    .badge.truth {
+      background: rgba(156, 39, 176, 0.2);
+      border: 1px solid rgba(156, 39, 176, 0.4);
+    }
+
+    .badge.dare {
+      background: rgba(233, 30, 99, 0.2);
+      border: 1px solid rgba(233, 30, 99, 0.4);
+    }
+
+    .card-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
       color: white;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
-    .btn-truth { background: #9c27b0; }
-    .btn-dare { background: #e91e63; }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-truth {
+      background: linear-gradient(135deg, #8e44ad, #6c5ce7);
+    }
+
+    .btn-dare {
+      background: linear-gradient(135deg, #e91e63, #ff4757);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <h1>🔥 משחק זוגי</h1>
-    <div id="tag" class="type-tag truth">בחרו סוג</div>
-    <div id="display" class="content">לחצו על אחד הלחצנים להתחלת המשחק</div>
-    <div class="btn-group">
-      <button class="btn-truth" onclick="nextCard('truth')">אמת 💬</button>
-      <button class="btn-dare" onclick="nextCard('dare')">חובה 💋</button>
+  <div class="container">
+    <div class="header">
+      <h1>🔥 משחק זוגי אינטימי</h1>
+      <p>בחרו דרגת חום ושלפו קלף</p>
+    </div>
+
+    <!-- Level Selector -->
+    <div class="level-selector">
+      <button class="level-btn active" onclick="setLevel(1)">🌶️ חימום</button>
+      <button class="level-btn" onclick="setLevel(2)">🔥 מגע חושני</button>
+      <button class="level-btn" onclick="setLevel(3)">💥 ללא גבולות</button>
+    </div>
+
+    <!-- Card -->
+    <div class="card-wrapper" onclick="handleCardClick()">
+      <div class="card" id="card">
+        <!-- Front -->
+        <div class="card-face card-front">
+          <div class="icon">💋</div>
+          <div class="hint">לחצו למטה לבחירת אמת או חובה</div>
+        </div>
+        <!-- Back -->
+        <div class="card-face card-back" id="cardBack">
+          <div id="badge" class="badge">אמת 💬</div>
+          <div id="cardText" class="card-text">טוען...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="controls">
+      <button class="btn btn-truth" onclick="drawCard('truth')">
+        <span>אמת</span> 💬
+      </button>
+      <button class="btn btn-dare" onclick="drawCard('dare')">
+        <span>חובה</span> 🔥
+      </button>
+    </div>
+
+    <div class="footer">
+      מיוצר באהבה עבורכם ❤️
     </div>
   </div>
 
   <script>
-    const data = {
-      truth: [
-        "מהו הזיכרון הסקסי או המרגש ביותר שיש לך מהזמן שלנו יחד?",
-        "איפה הכי נעים לך שנוגעים בך כשרוצים לעורר אותך?",
-        "מהי פנטזיה קטנה שעוד לא יצא לנו להגשים?",
-        "איזה פריט לבוש או מראה שלי הכי מעורר אותך?",
-        "מה הדבר החושני ביותר שאני עושה בלי לשים לב בכלל?"
-      ],
-      dare: [
-        "נשיקה איטית ומתמשכת בלבד (לפחות 30 שניות) בלי לגעת עם הידיים.",
-        "לחש/י באוזן של בן/בת הזוג שלושה דברים שאת/ה אוהב/ת בגוף שלו/ה.",
-        "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר במשך דקה.",
-        "הסר/י פריט לבוש אחד לפי בחירת בן/בת הזוג.",
-        "בחר/י קטע מסוים בגוף של בן/בת הזוג ונשק/י אותו במיקוד במשך דקה שלמה."
-      ]
+    let currentLevel = 1;
+    let isFlipped = false;
+
+    const cardsData = {
+      1: {
+        truth: [
+          "מהו הזיכרון הסקסי או המרגש ביותר שיש לך מהזמן שלנו יחד?",
+          "איפה הכי נעים לך שנוגעים בך כשרוצים להרגיע אותך, ואיפה כשרוצים לעורר אותך?",
+          "מהי פנטזיה קטנה או מחווה שעוד לא יצא לנו להגשים?",
+          "מה הדבר הראשון שמשך אותך אליי כשנפגשנו לראשונה?",
+          "איזה מחמאה ממני הכי מרגשת אותך לגבי הגוף או האופי שלך?",
+          "מהי הדרך האהובה עליך ביותר שאני מפנק/ת אותך?",
+          "איזה שיר או מוזיקה גורמים לך לחשוב עליי בקטע אינטימי?"
+        ],
+        dare: [
+          "תן/י לבן/בת הזוג נשיקה איטית ומתמשכת בלבד (לפחות 30 שניות) בלי לגעת עם הידיים.",
+          "לחש/י לבן/בת הזוג באוזן שלושה דברים שאת/ה הכי אוהב/ת בגוף שלו/ה.",
+          "תן/י מסאז' קצר ומרגיע של 2 דקות בכתפיים או בכפות הרגליים.",
+          "הסתכל/י לבן/בת הזוג בעיניים במשך 45 שניות רצופות בלי לחייך ובלי לדבר.",
+          "עשה/י מעסה עדין בקרקפת של בן/בת הזוג במשך דקה שלמה.",
+          "תן/י 5 נשיקות קטנות ורכות בצוואר ובקו הלסת של בן/בת הזוג."
+        ]
+      },
+      2: {
+        truth: [
+          "איזה פריט לבוש, מראה או הלבשה תחתונה שלי הכי מעוררים אותך?",
+          "מהו המקום הכי לא שגרתי שהיית רוצה שנתנשק או נהיה בו יחד?",
+          "מה הדבר החושני ביותר שאני עושה בלי לשים לב בכלל?",
+          "איזה סוג של מגע גורם לך לנדודי שינה מרוב התרגשות?",
+          "מהי התנוחה או הזווית האהובה עליך ביותר כשאנחנו יחד?",
+          "אם היית יכול/ה לבחור מקום אחד בגוף שאיגע בו עכשיו, איפה זה היה?"
+        ],
+        dare: [
+          "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר והזרועות במשך דקה.",
+          "הסר/י פריט לבוש אחד לפי בחירת בן/בת הזוג.",
+          "תן/י נשיקה רכה ועמוקה בכל מקום בגוף של בן/בת הזוג – פרט לשפתיים.",
+          "העבר/י נשיקות איטיות לאורך כל הזרוע של בן/בת הזוג עד קצות האצבעות.",
+          "השתמש/י בקוביות קרח או בלחישה חמה בלבד ליד האוזן כדי לגרום לבן/בת הזוג לצמרמורת.",
+          "עשה/י עיסוי חושני בגב התחתון של בן/בת הזוג במשך 2 דקות."
+        ]
+      },
+      3: {
+        truth: [
+          "מה היית רוצה שננסה הלילה שעדיין לא עשינו?",
+          "איזה מגע או מחווה גורמים לך לאבד שליטה כמעט באופן מיידי?",
+          "מה המחשבה הכי פרועה שעברה לך בראש לגביי במהלך השבוע האחרון?",
+          "מהו הסוד הקטן או הרצון הכי כמוס שלך לגבי הזמן שלנו במיטה?"
+        ],
+        dare: [
+          "לחש/י באוזן של בן/בת הזוג בדיוק מה את/ה הולך/ת לעשות לו/לה בסיבוב הבא.",
+          "בחר/י קטע מסוים בגוף של בן/בת הזוג ונשק/י אותו במיקוד במשך דקה שלמה.",
+          "העבר/י את הובלת המשחק לבן/בת הזוג למשך 3 דקות מלאות – כל הוראה שלהם מתבצעת.",
+          "הוריד/י פריט לבוש לבחירתך בצורה איטית וחושנית בלבד.",
+          "לחש/י לבן/בת הזוג פנטזיה אחת בפירוט מלא, תוך כדי שאת/ה נוגע/ת לו/לה ביד."
+        ]
+      }
     };
 
-    function nextCard(type) {
-      const tag = document.getElementById('tag');
-      const display = document.getElementById('display');
-      
-      const list = data[type];
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      document.querySelectorAll('.level-btn').forEach((btn, idx) => {
+        if (idx + 1 === lvl) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      if (isFlipped) {
+        document.getElementById('card').classList.remove('flipped');
+        isFlipped = false;
+      }
+    }
+
+    function drawCard(type) {
+      const list = cardsData[currentLevel][type];
       const randomText = list[Math.floor(Math.random() * list.length)];
 
-      tag.textContent = type === 'truth' ? 'אמת 💬' : 'חובה 💋';
-      tag.className = `type-tag ${type}`;
-      display.textContent = randomText;
+      const card = document.getElementById('card');
+      const cardBack = document.getElementById('cardBack');
+      const badge = document.getElementById('badge');
+      const cardText = document.getElementById('cardText');
+
+      cardText.textContent = randomText;
+      if (type === 'truth') {
+        badge.textContent = 'אמת 💬';
+        badge.className = 'badge truth';
+        cardBack.className = 'card-face card-back truth-bg';
+      } else {
+        badge.textContent = 'חובה 🔥';
+        badge.className = 'badge dare';
+        cardBack.className = 'card-face card-back dare-bg';
+      }
+
+      if (!isFlipped) {
+        card.classList.add('flipped');
+        isFlipped = true;
+      } else {
+        card.classList.remove('flipped');
+        setTimeout(() => {
+          card.classList.add('flipped');
+        }, 250);
+      }
+    }
+
+    function handleCardClick() {
+      if (isFlipped) {
+        document.getElementById('card').classList.remove('flipped');
+        isFlipped = false;
+      }
     }
   </script>
 
