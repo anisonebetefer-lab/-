@@ -39,7 +39,7 @@
     }
 
     .header {
-      margin-bottom: 24px;
+      margin-bottom: 16px;
       text-align: center;
     }
 
@@ -50,51 +50,47 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.5px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .header p {
-      font-size: 0.95rem;
-      color: #a29bfe;
-      opacity: 0.8;
+    .stage-badge {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ff7675;
+      margin-top: 4px;
     }
 
-    .level-selector {
-      display: flex;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px;
-      border-radius: 30px;
-      margin-bottom: 20px;
+    .progress-box {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .level-btn {
-      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
       padding: 8px 12px;
-      border: none;
-      background: transparent;
-      color: #b2bec3;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
     }
 
-    .level-btn.active {
-      background: linear-gradient(135deg, #e91e63, #9c27b0);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
     }
 
-    /* Card Flip FX */
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, #e91e63, #ff4757);
+      transition: width 0.4s ease;
+    }
+
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 320px;
-      margin-bottom: 24px;
+      height: 310px;
+      margin-bottom: 20px;
     }
 
     .card {
@@ -120,9 +116,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 24px;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
     }
 
     .card-front {
@@ -133,13 +129,6 @@
     .card-front .icon {
       font-size: 3.5rem;
       margin-bottom: 12px;
-      filter: drop-shadow(0 0 10px rgba(233, 30, 99, 0.5));
-    }
-
-    .card-front .hint {
-      font-size: 1.1rem;
-      color: #dfe6e9;
-      font-weight: 600;
     }
 
     .card-back {
@@ -159,45 +148,34 @@
 
     .badge {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      color: #dcdde1;
+      margin-bottom: 14px;
     }
 
-    .badge.truth {
-      background: rgba(156, 39, 176, 0.2);
-      border: 1px solid rgba(156, 39, 176, 0.4);
-    }
-
-    .badge.dare {
-      background: rgba(233, 30, 99, 0.2);
-      border: 1px solid rgba(233, 30, 99, 0.4);
-    }
+    .badge.truth { background: rgba(156, 39, 176, 0.2); border: 1px solid rgba(156, 39, 176, 0.4); color: #dcdde1; }
+    .badge.dare { background: rgba(233, 30, 99, 0.2); border: 1px solid rgba(233, 30, 99, 0.4); color: #dcdde1; }
 
     .card-text {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      line-height: 1.6;
+      line-height: 1.5;
       color: #ffffff;
       text-align: center;
     }
 
     .controls {
       display: flex;
-      gap: 14px;
+      flex-direction: column;
+      gap: 10px;
       width: 100%;
     }
 
     .btn {
-      flex: 1;
-      padding: 16px;
+      width: 100%;
+      padding: 15px;
       border: none;
       border-radius: 18px;
       font-family: inherit;
@@ -213,20 +191,28 @@
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 
-    .btn:active {
-      transform: scale(0.96);
+    .btn-coin {
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
     }
 
-    .btn-truth {
-      background: linear-gradient(135deg, #8e44ad, #6c5ce7);
+    .btn-choice {
+      display: flex;
+      gap: 10px;
     }
 
-    .btn-dare {
-      background: linear-gradient(135deg, #e91e63, #ff4757);
+    .btn-sub {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 700;
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
     }
 
     .footer {
-      margin-top: 20px;
+      margin-top: 16px;
       font-size: 0.8rem;
       color: rgba(255, 255, 255, 0.4);
     }
@@ -237,25 +223,23 @@
   <div class="container">
     <div class="header">
       <h1>🔥 משחק זוגי אינטימי</h1>
-      <p>בחרו דרגת חום ושלפו קלף</p>
+      <div id="stageTitle" class="stage-badge">שלב 1: 🌶️ חימום</div>
     </div>
 
-    <!-- Level Selector -->
-    <div class="level-selector">
-      <button class="level-btn active" onclick="setLevel(1)">🌶️ חימום</button>
-      <button class="level-btn" onclick="setLevel(2)">🔥 מגע חושני</button>
-      <button class="level-btn" onclick="setLevel(3)">💥 ללא גבולות</button>
+    <div class="progress-box">
+      <span id="progressText" style="font-size: 0.85rem; opacity: 0.8;">טמפרטורת המשחק: 5% (חימום)</span>
+      <div class="progress-bar-bg">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
     </div>
 
     <!-- Card -->
-    <div class="card-wrapper" onclick="handleCardClick()">
+    <div class="card-wrapper">
       <div class="card" id="card">
-        <!-- Front -->
         <div class="card-face card-front">
-          <div class="icon">💋</div>
-          <div class="hint">לחצו למטה לבחירת אמת או חובה</div>
+          <div class="icon">🎲</div>
+          <div class="hint">לחצו למטה להטלת מטבע תשוקה או לבחירה!</div>
         </div>
-        <!-- Back -->
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           <div id="cardText" class="card-text">טוען...</div>
@@ -263,14 +247,16 @@
       </div>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Controls -->
     <div class="controls">
-      <button class="btn btn-truth" onclick="drawCard('truth')">
-        <span>אמת</span> 💬
+      <button class="btn btn-coin" onclick="rollFate()">
+        🎲 הטל/י מטבע תשוקה (אמת או חובה)
       </button>
-      <button class="btn btn-dare" onclick="drawCard('dare')">
-        <span>חובה</span> 🔥
-      </button>
+      
+      <div class="btn-choice">
+        <button class="btn-sub" onclick="drawCard('truth')">אמת 💬</button>
+        <button class="btn-sub" onclick="drawCard('dare')">חובה 🔥</button>
+      </div>
     </div>
 
     <div class="footer">
@@ -280,6 +266,7 @@
 
   <script>
     let currentLevel = 1;
+    let cardCount = 0;
     let isFlipped = false;
 
     const cardsData = {
@@ -291,7 +278,10 @@
           "מה הדבר הראשון שמשך אותך אליי כשנפגשנו לראשונה?",
           "איזה מחמאה ממני הכי מרגשת אותך לגבי הגוף או האופי שלך?",
           "מהי הדרך האהובה עליך ביותר שאני מפנק/ת אותך?",
-          "איזה שיר או מוזיקה גורמים לך לחשוב עליי בקטע אינטימי?"
+          "איזה שיר או מוזיקה גורמים לך לחשוב עליי בקטע אינטימי?",
+          "מהי הפינה האהובה עליך ביותר בבית למפגש רומנטי?",
+          "איזה מבט שלי גורם לך להבין מיד מה אני רוצה?",
+          "מהו הדבר הכי חמוד או מושך שאני עושה בבוקר?"
         ],
         dare: [
           "תן/י לבן/בת הזוג נשיקה איטית ומתמשכת בלבד (לפחות 30 שניות) בלי לגעת עם הידיים.",
@@ -299,7 +289,11 @@
           "תן/י מסאז' קצר ומרגיע של 2 דקות בכתפיים או בכפות הרגליים.",
           "הסתכל/י לבן/בת הזוג בעיניים במשך 45 שניות רצופות בלי לחייך ובלי לדבר.",
           "עשה/י מעסה עדין בקרקפת של בן/בת הזוג במשך דקה שלמה.",
-          "תן/י 5 נשיקות קטנות ורכות בצוואר ובקו הלסת של בן/בת הזוג."
+          "תן/י 5 נשיקות קטנות ורכות בצוואר ובקו הלסת של בן/בת הזוג.",
+          "העבר/י קוביות קרח או אצבעות קרירות בקלות על גב כפות הידיים של בן/בת הזוג.",
+          "לחש/י לבן/בת הזוג סוד קטן על כמה חיכית לרגע הזה הלילה.",
+          "לטף/י את השיער של בן/בת הזוג במשך דקה שלמה תוך כדי חיבוק הדוק.",
+          "תן/י נשיקה רכה על המצח, העפעפיים והקצה של האף."
         ]
       },
       2: {
@@ -309,7 +303,11 @@
           "מה הדבר החושני ביותר שאני עושה בלי לשים לב בכלל?",
           "איזה סוג של מגע גורם לך לנדודי שינה מרוב התרגשות?",
           "מהי התנוחה או הזווית האהובה עליך ביותר כשאנחנו יחד?",
-          "אם היית יכול/ה לבחור מקום אחד בגוף שאיגע בו עכשיו, איפה זה היה?"
+          "אם היית יכול/ה לבחור מקום אחד בגוף שאיגע בו עכשיו, איפה זה היה?",
+          "מהו המשחק המקדים האהוב עליך ביותר?",
+          "איזה ריח או ניחוח שלי הכי מעורר אותך?",
+          "איזה חלק בגוף שלי היית רוצה לחקור יותר הלילה?",
+          "מה הדבר הכי נועז שחשבת עליו במהלך היום לגביי?"
         ],
         dare: [
           "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר והזרועות במשך דקה.",
@@ -317,7 +315,11 @@
           "תן/י נשיקה רכה ועמוקה בכל מקום בגוף של בן/בת הזוג – פרט לשפתיים.",
           "העבר/י נשיקות איטיות לאורך כל הזרוע של בן/בת הזוג עד קצות האצבעות.",
           "השתמש/י בקוביות קרח או בלחישה חמה בלבד ליד האוזן כדי לגרום לבן/בת הזוג לצמרמורת.",
-          "עשה/י עיסוי חושני בגב התחתון של בן/בת הזוג במשך 2 דקות."
+          "עשה/י עיסוי חושני בגב התחתון של בן/בת הזוג במשך 2 דקות.",
+          "נשק/י את הבטן של בן/בת הזוג במעגלים איטיים במשך דקה.",
+          "הנח/י את היד של בן/בת הזוג על הלב שלך ותן/י לו/לה להרגיש את הקצב.",
+          "הורד/י את הגרביים או פריט קטן אחר לבן/בת הזוג עם השיניים בלבד.",
+          "לחש/י באוזן של בן/בת הזוג תיאור מפורט של מה שבא לך לעשות עכשיו."
         ]
       },
       3: {
@@ -325,31 +327,67 @@
           "מה היית רוצה שננסה הלילה שעדיין לא עשינו?",
           "איזה מגע או מחווה גורמים לך לאבד שליטה כמעט באופן מיידי?",
           "מה המחשבה הכי פרועה שעברה לך בראש לגביי במהלך השבוע האחרון?",
-          "מהו הסוד הקטן או הרצון הכי כמוס שלך לגבי הזמן שלנו במיטה?"
+          "מהו הסוד הקטן או הרצון הכי כמוס שלך לגבי הזמן שלנו במיטה?",
+          "מה הגבול שהיית רוצה שנחצה יחד בצורה בטוחה ומהנה?",
+          "אם היית יכול/ה לבקש ממני לעשות דבר אחד בלי להסס, מה זה היה?",
+          "איזה קצב או עוצמה של מגע הכי מרגשים אותך בשיא האינטימיות?",
+          "מהי המילה או המשפט שהכי מדליקים אותך לבוש/ה במיטה?",
+          "איזה חזה/גב/אזור בגוף שלי את/ה הכי אוהב/ת לראות בלי לבוש?",
+          "איזה רגע אינטימי מהעבר היית רוצה שנשחזר הלילה בול כפי שהיה?"
         ],
         dare: [
           "לחש/י באוזן של בן/בת הזוג בדיוק מה את/ה הולך/ת לעשות לו/לה בסיבוב הבא.",
           "בחר/י קטע מסוים בגוף של בן/בת הזוג ונשק/י אותו במיקוד במשך דקה שלמה.",
           "העבר/י את הובלת המשחק לבן/בת הזוג למשך 3 דקות מלאות – כל הוראה שלהם מתבצעת.",
           "הוריד/י פריט לבוש לבחירתך בצורה איטית וחושנית בלבד.",
-          "לחש/י לבן/בת הזוג פנטזיה אחת בפירוט מלא, תוך כדי שאת/ה נוגע/ת לו/לה ביד."
+          "לחש/י לבן/בת הזוג פנטזיה אחת בפירוט מלא, תוך כדי שאת/ה נוגע/ת לו/לה ביד.",
+          "קשר/י בקלות את העיניים של בן/בת הזוג ותן/י לו/לה 3 נשיקות במקומות מפתיעים.",
+          "עשה/י תנועה חושנית ואיטית מאוד ליד הגוף של בן/בת הזוג בלי לגעת ממש, רק להטריף.",
+          "נשק/י את קו הירכיים של בן/בת הזוג בצורה ממוקדת ואיטית.",
+          "בקש/י מבן/בת הזוג להניח את ראשו/ה בחיקך ותן/י לו/לה עיסוי פנים וצוואר מפנק.",
+          "קח/י את שליטת המשחק לחלוטין ובחר/י משימה חופשית לבן/בת הזוג!"
         ]
       }
     };
 
-    function setLevel(lvl) {
-      currentLevel = lvl;
-      document.querySelectorAll('.level-btn').forEach((btn, idx) => {
-        if (idx + 1 === lvl) btn.classList.add('active');
-        else btn.classList.remove('active');
-      });
-      if (isFlipped) {
-        document.getElementById('card').classList.remove('flipped');
-        isFlipped = false;
+    function rollFate() {
+      const choices = ['truth', 'dare'];
+      const randomChoice = choices[Math.floor(Math.random() * choices.length)];
+      drawCard(randomChoice);
+    }
+
+    function updateProgress() {
+      cardCount++;
+      
+      // Upgrade stages every 6 cards played
+      if (cardCount >= 12) {
+        currentLevel = 3;
+      } else if (cardCount >= 6) {
+        currentLevel = 2;
+      }
+
+      const stageTitle = document.getElementById('stageTitle');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+
+      let pct = Math.min(Math.round((cardCount / 18) * 100), 100);
+      progressFill.style.width = pct + '%';
+
+      if (currentLevel === 1) {
+        stageTitle.textContent = 'שלב 1: 🌶️ חימום';
+        progressText.textContent = `טמפרטורת המשחק: ${pct}% (חימום)`;
+      } else if (currentLevel === 2) {
+        stageTitle.textContent = 'שלב 2: 🔥 מגע חושני';
+        progressText.textContent = `טמפרטורת המשחק: ${pct}% (מגע חושני!)`;
+      } else {
+        stageTitle.textContent = 'שלב 3: 💥 ללא גבולות';
+        progressText.textContent = `טמפרטורת המשחק: 100% (שיא התשוקה!)`;
       }
     }
 
     function drawCard(type) {
+      updateProgress();
+
       const list = cardsData[currentLevel][type];
       const randomText = list[Math.floor(Math.random() * list.length)];
 
@@ -377,13 +415,6 @@
         setTimeout(() => {
           card.classList.add('flipped');
         }, 250);
-      }
-    }
-
-    function handleCardClick() {
-      if (isFlipped) {
-        document.getElementById('card').classList.remove('flipped');
-        isFlipped = false;
       }
     }
   </script>
