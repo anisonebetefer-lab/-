@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>אמת או חובה 😈 Anime Edition</title>
+  <title>אמת או חובה 😈 Anime Stick Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mplus+1p:wght@700;800;900&family=Assistant:wght@600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@
 
     .header h1 {
       font-family: 'Mplus 1p', 'Assistant', sans-serif;
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 900;
       background: linear-gradient(45deg, #ff2a6d, #ff758c, #05d9e8);
       -webkit-background-clip: text;
@@ -59,7 +59,7 @@
     }
 
     .stage-badge {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: #05d9e8;
       text-shadow: 0 0 8px rgba(5, 217, 232, 0.6);
@@ -96,7 +96,7 @@
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 430px;
+      height: 440px;
       margin-bottom: 14px;
     }
 
@@ -187,15 +187,15 @@
     .badge.truth { background: rgba(5, 217, 232, 0.2); border: 1.5px solid #05d9e8; color: #05d9e8; text-shadow: 0 0 8px #05d9e8; }
     .badge.dare { background: rgba(255, 42, 109, 0.2); border: 1.5px solid #ff2a6d; color: #ff2a6d; text-shadow: 0 0 8px #ff2a6d; }
 
-    /* Anime Visual Display Box */
+    /* Animated Graphic Display Box */
     .anim-box {
       width: 100%;
-      height: 160px;
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 6px 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.7);
       border-radius: 16px;
       border: 1px solid rgba(255, 42, 109, 0.4);
       overflow: hidden;
@@ -204,41 +204,53 @@
     }
 
     .anim-box svg {
-      width: 140px;
-      height: 140px;
+      width: 150px;
+      height: 150px;
     }
 
-    /* Keyframe Animations Anime Style */
-    @keyframes animePulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #ff2a6d); }
-      50% { transform: scale(1.12); filter: drop-shadow(0 0 8px #ff2a6d); }
+    /* --- Keyframe Animations --- */
+    @keyframes stickKiss {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-6px) rotate(-3deg); }
+    }
+    .stick-right-kiss {
+      animation: stickKiss 1.2s infinite ease-in-out;
+      transform-origin: bottom center;
     }
 
-    @keyframes animeKiss {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-8px, 4px) rotate(-5deg); }
+    @keyframes heartBurst {
+      0%, 100% { transform: scale(0.8); opacity: 0.6; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .anime-heart-burst {
+      animation: heartBurst 0.9s infinite ease-in-out;
+      transform-origin: 56px 36px;
     }
 
-    @keyframes animeBlush {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.95; }
+    @keyframes massageRub {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
     }
+    .hand-rub-1 { animation: massageRub 0.6s infinite ease-in-out; }
+    .hand-rub-2 { animation: massageRub 0.6s infinite ease-in-out 0.3s; }
 
-    @keyframes animeRub {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(12deg); }
+    @keyframes whisperPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
     }
+    .whisper-pulse { animation: whisperPulse 1.4s infinite ease-in-out; }
 
-    @keyframes animeSparkle {
-      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
-      50% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+    @keyframes touchCaress {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(6px) rotate(4deg); }
     }
+    .stick-touch-hand { animation: touchCaress 1.5s infinite ease-in-out; }
 
-    .act-anime-kiss { animation: animeKiss 1.2s infinite ease-in-out; }
-    .act-anime-heart { animation: animePulse 1s infinite ease-in-out; transform-origin: center; }
-    .act-anime-blush { animation: animeBlush 1.5s infinite ease-in-out; }
-    .act-anime-rub { animation: animeRub 1.2s infinite ease-in-out; transform-origin: center; }
-    .act-anime-sparkle { animation: animeSparkle 1.4s infinite ease-in-out; transform-origin: center; }
+    @keyframes questionPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #05d9e8); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 10px #05d9e8); }
+    }
+    .pulse-question { animation: questionPulse 1.2s infinite ease-in-out; transform-origin: center; }
 
     .card-text {
       font-size: 0.95rem;
@@ -279,7 +291,6 @@
     }
 
     .btn:active { transform: scale(0.98); }
-
     .btn-coin { background: linear-gradient(135deg, #ff2a6d, #990033); }
     .btn-choice { display: flex; gap: 10px; }
     .btn-sub {
@@ -324,7 +335,7 @@
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           
-          <!-- Anime Visual Graphic Box -->
+          <!-- Dynamic Stick Scene Box -->
           <div class="anim-box" id="animBox"></div>
 
           <div id="cardText" class="card-text">טוען...</div>
@@ -340,7 +351,7 @@
       </div>
     </div>
 
-    <div class="footer">Anime Romance Game Edition ✨</div>
+    <div class="footer">Anime Stick Edition ✨</div>
   </div>
 
   <script>
@@ -350,97 +361,114 @@
     let isSpinning = false;
     let coinRotation = 0;
 
-    // High-Clarity Anime-Style Visuals
-    const animeIllustrations = {
-      lipKiss: `
-        <svg viewBox="0 0 100 100">
-          <!-- Manga Speed Lines Background -->
-          <path d="M0,0 L100,100 M100,0 L0,100 M50,0 L50,100 M0,50 L100,50" stroke="rgba(255,42,109,0.15)" stroke-width="1"/>
-          <!-- Anime Girl Face Contour (Left Side) -->
-          <path d="M 20,25 C 22,45 32,58 42,62" stroke="#ff2a6d" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <ellipse cx="28" cy="48" rx="5" ry="3" fill="#ff758c" class="act-anime-blush"/>
-          <!-- Anime Lips Kissing -->
-          <g class="act-anime-kiss">
-            <path d="M 42,58 C 48,50 58,50 64,58 C 58,64 48,64 42,58 Z" fill="#ff2a6d" stroke="#ffffff" stroke-width="1.5"/>
-            <path d="M 45,58 Q 53,61 61,58" stroke="#ffffff" stroke-width="1"/>
-          </g>
-          <!-- Anime Glowing Hearts -->
-          <path class="act-anime-heart" d="M 50,22 Q 50,16 45,16 Q 40,16 40,21 Q 40,26 50,33 Q 60,26 60,21 Q 60,16 55,16 Q 50,16 50,22 Z" fill="#05d9e8"/>
-          <text x="50" y="90" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">נשיקה בשפתיים</text>
-        </svg>
-      `,
-      neckKiss: `
-        <svg viewBox="0 0 100 100">
-          <!-- Neck & Shoulder Lines -->
-          <path d="M 30,20 Q 32,50 25,85 M 58,20 Q 55,50 75,85" stroke="#05d9e8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <!-- Blush Marks on Neck -->
-          <line x1="36" y1="45" x2="44" y2="42" stroke="#ff2a6d" stroke-width="2" class="act-anime-blush"/>
-          <line x1="37" y1="50" x2="45" y2="47" stroke="#ff2a6d" stroke-width="2" class="act-anime-blush"/>
-          <!-- Anime Lips Kissing Neck -->
-          <g class="act-anime-kiss">
-            <path d="M 56,42 Q 46,36 40,45 Q 46,54 56,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
-          </g>
-          <text x="50" y="15" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">נשיקה בצוואר</text>
-        </svg>
-      `,
-      massage: `
-        <svg viewBox="0 0 100 100">
-          <!-- Back Contour Anime Lines -->
-          <path d="M 15,70 Q 50,55 85,70" stroke="#05d9e8" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- Anime Hands with Magic Aura -->
-          <g class="act-anime-rub">
-            <path d="M 35,48 C 38,35 48,35 50,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
-            <path d="M 52,48 C 55,35 65,35 67,48 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
-          </g>
-          <text x="50" y="32" font-size="14" class="act-anime-sparkle" text-anchor="middle" fill="#05d9e8">✨</text>
-          <text x="50" y="90" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">עיסוי מפנק</text>
-        </svg>
-      `,
-      hug: `
-        <svg viewBox="0 0 100 100">
-          <!-- Two Anime Chibi Silhouette Embrace -->
-          <circle cx="38" cy="35" r="10" fill="#05d9e8"/>
-          <circle cx="62" cy="35" r="10" fill="#ff2a6d"/>
-          <g class="act-anime-heart">
-            <path d="M 25,58 C 25,82 75,82 75,58" stroke="#ff2a6d" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <path d="M 30,55 C 30,75 70,75 70,55" stroke="#05d9e8" stroke-width="4" fill="none" stroke-linecap="round"/>
-          </g>
-          <text x="50" y="92" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">חיבוק הדוק</text>
-        </svg>
-      `,
-      touch: `
-        <svg viewBox="0 0 100 100">
-          <!-- Smooth Leg/Arm Line -->
-          <path d="M 15,65 Q 50,50 85,65" stroke="#ff2a6d" stroke-width="3.5" fill="none"/>
-          <!-- Anime Hand Touching -->
-          <g class="act-anime-rub">
-            <path d="M 40,48 Q 50,38 60,48 Z" fill="#05d9e8" stroke="#fff" stroke-width="1"/>
-          </g>
-          <circle cx="50" cy="42" r="3" fill="#fff" class="act-anime-sparkle"/>
-          <text x="50" y="88" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">ליטוף עדין</text>
-        </svg>
-      `,
-      whisper: `
-        <svg viewBox="0 0 100 100">
-          <!-- Anime Ear Outline -->
-          <path d="M 32,30 C 45,30 45,65 32,65" stroke="#05d9e8" stroke-width="3" fill="none"/>
-          <!-- Lips Whispering -->
-          <g class="act-anime-kiss">
-            <path d="M 72,42 Q 58,46 48,48 Q 58,50 72,54 Z" fill="#ff2a6d" stroke="#fff" stroke-width="1"/>
-          </g>
-          <!-- Speech Bubble Pulse -->
-          <text x="40" y="28" font-size="12" class="act-anime-heart" fill="#05d9e8">💬</text>
-          <text x="50" y="88" font-size="9" fill="#ff2a6d" text-anchor="middle" font-weight="800">לחישה באוזן</text>
-        </svg>
-      `,
-      talk: `
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="28" fill="none" stroke="#05d9e8" stroke-width="3.5"/>
-          <text x="50" y="60" font-size="28" fill="#ff2a6d" text-anchor="middle" font-weight="900" class="act-anime-heart">?</text>
-          <text x="50" y="92" font-size="9" fill="#05d9e8" text-anchor="middle" font-weight="800">שאלת אמת</text>
-        </svg>
-      `
-    };
+    // Generates exact stick figure SVG animations based on card content
+    function getExactCardAnimation(text, type) {
+      if (type === 'truth') {
+        return `
+          <svg viewBox="0 0 120 120">
+            <path d="M0,0 L120,120 M120,0 L0,120" stroke="rgba(5,217,232,0.1)" stroke-width="1"/>
+            <g class="pulse-question">
+              <circle cx="60" cy="50" r="22" stroke="#05d9e8" stroke-width="3" fill="none"/>
+              <text x="60" y="58" font-size="24" fill="#ff2a6d" text-anchor="middle" font-weight="900">?</text>
+            </g>
+            <!-- Two Stick Figures Talking -->
+            <circle cx="35" cy="85" r="7" stroke="#05d9e8" stroke-width="2" fill="none"/>
+            <path d="M35,92 L35,110 M35,98 L25,108 M35,98 L45,108" stroke="#05d9e8" stroke-width="2"/>
+            <circle cx="85" cy="85" r="7" stroke="#ff2a6d" stroke-width="2" fill="none"/>
+            <path d="M85,92 L85,110 M85,98 L75,108 M85,98 L95,108" stroke="#ff2a6d" stroke-width="2"/>
+            <text x="60" y="114" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">שאלת אמת</text>
+          </svg>`;
+      }
+
+      // 1. Kissing
+      if (text.includes("שפתיים") || text.includes("נשיקה") || text.includes("נשק/י")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ff2a6d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path d="M0,0 L120,120 M120,0 L0,120 M60,0 L60,120" stroke="rgba(255,42,109,0.15)" stroke-width="1"/>
+            <g>
+              <circle cx="42" cy="45" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/>
+              <path d="M42,55 L42,85 M42,65 L28,80 M42,85 L30,110 M42,85 L52,110" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="stick-right-kiss">
+              <circle cx="70" cy="45" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <circle cx="66" cy="48" r="4" fill="url(#blush)"/>
+              <path d="M70,55 L70,85 M70,65 L84,80 M70,85 L58,110 M70,85 L82,110" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="anime-heart-burst">
+              <path d="M56,36 Q56,30 51,30 Q46,30 46,35 Q46,40 56,47 Q66,40 66,35 Q66,30 61,30 Q56,30 56,36 Z" fill="#ff2a6d"/>
+            </g>
+            <text x="60" y="116" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">נשיקה לוהטת</text>
+          </svg>`;
+      }
+
+      // 2. Hug / Whisper
+      if (text.includes("חיבוק") || text.includes("מאחור") || text.includes("אוזן") || text.includes("לחש/י")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <g>
+              <circle cx="50" cy="48" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/>
+              <path d="M50,58 L50,88 M50,88 L38,112 M50,88 L62,112" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="stick-hug-back">
+              <circle cx="62" cy="45" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M62,55 C40,58 40,73 50,71" stroke="#ff2a6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M62,55 L68,88 M68,88 L80,112" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g class="whisper-pulse">
+              <path d="M30,30 Q20,20 35,18 Q50,16 42,28 Z" fill="none" stroke="#05d9e8" stroke-width="1.5"/>
+              <text x="33" y="24" font-size="7" fill="#05d9e8" font-weight="bold">PSSST...</text>
+            </g>
+            <text x="60" y="116" font-size="8" fill="#ff2a6d" text-anchor="middle" font-weight="800">חיבוק ולחישה</text>
+          </svg>`;
+      }
+
+      // 3. Massage / Back
+      if (text.includes("עיסוי") || text.includes("גב") || text.includes("כתפיים") || text.includes("עסה")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <g>
+              <circle cx="35" cy="65" r="10" stroke="#05d9e8" stroke-width="2.5" fill="none"/>
+              <path d="M45,68 L90,68 M80,68 L95,88" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g>
+              <circle cx="65" cy="35" r="10" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M65,45 L65,58" stroke="#ff2a6d" stroke-width="2.5"/>
+              <path class="hand-rub-1" d="M65,50 L55,63" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+              <path class="hand-rub-2" d="M65,50 L72,63" stroke="#ff2a6d" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="60" y="22" font-size="12" class="whisper-pulse" fill="#05d9e8" text-anchor="middle">✨</text>
+            <text x="60" y="116" font-size="8" fill="#05d9e8" text-anchor="middle" font-weight="800">עיסוי מפנק</text>
+          </svg>`;
+      }
+
+      // 4. Touching / Caressing
+      if (text.includes("לטף/י") || text.includes("מגע") || text.includes("ירך") || text.includes("בטן")) {
+        return `
+          <svg viewBox="0 0 120 120">
+            <path d="M15,75 Q60,60 105,75" stroke="#05d9e8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g class="stick-touch-hand">
+              <circle cx="45" cy="38" r="9" stroke="#ff2a6d" stroke-width="2.5" fill="none"/>
+              <path d="M45,47 L45,60 L60,65" stroke="#ff2a6d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <text x="60" y="30" font-size="10" class="anime-heart-burst" fill="#ff2a6d" text-anchor="middle">💖</text>
+            <text x="60" y="116" font-size="8" fill="#ff2a6d" text-anchor="middle" font-weight="800">ליטוף עדין</text>
+          </svg>`;
+      }
+
+      // Default
+      return `
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="50" r="12" stroke="#05d9e8" stroke-width="2.5" fill="none"/>
+          <path d="M60,62 L60,92 M60,72 L45,57 M60,72 L75,57 M60,92 L48,112 M60,92 L72,112" stroke="#05d9e8" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="60" y="30" font-size="14" fill="#ff2a6d" text-anchor="middle" class="pulse-question">🔥</text>
+        </svg>`;
+    }
 
     const cardsData = {
       1: {
@@ -494,7 +522,7 @@
         ],
         dare: [
           "כסה/י את העיניים של בן/בת הזוג והעבר/י אצבעות או בד נעים על הצוואר והחזה שלו/ה במשך דקה.",
-          "הסר/י פריט לבוש אחד מגופך (או מגוף בן/בת הזוג) באיטיות רבה לפיבחירת בן/בת הזוג.",
+          "הסר/י פריט לבוש אחד מגופך (או מגוף בן/בת הזוג) באיטיות רבה לפי בחירת בן/בת הזוג.",
           "תן/י נשיקה רכה, איטית ועמוקה בכל מקום בגוף של בן/בת הזוג – פרט לשפתיים.",
           "העבר/י נשיקות איטיות ולא ממהרות לאורך כל הזרוע של בן/בת הזוג, מהכתף ועד קצות האצבעות.",
           "נשק/י את הבטן החשופה של בן/בת הזוג במעגלים איטיים במשך דקה שלמה תוך ליטוף המותניים.",
@@ -636,22 +664,6 @@
       }
     }
 
-    function selectAnimeIllustration(text, type) {
-      if (type === 'truth') return animeIllustrations.talk;
-
-      if (text.includes("צוואר") || text.includes("אוזן")) {
-        return text.includes("לחש") ? animeIllustrations.whisper : animeIllustrations.neckKiss;
-      } else if (text.includes("שפתיים") || text.includes("נשיקה") || text.includes("נשק/י")) {
-        return animeIllustrations.lipKiss;
-      } else if (text.includes("עיסוי") || text.includes("עסה")) {
-        return animeIllustrations.massage;
-      } else if (text.includes("חיבוק") || text.includes("תפוס/י")) {
-        return animeIllustrations.hug;
-      } else {
-        return animeIllustrations.touch;
-      }
-    }
-
     function getRandomCardText(type) {
       const activeKey = getActiveDataKey();
       const fullList = cardsData[activeKey][type];
@@ -685,7 +697,7 @@
       const animBox = document.getElementById('animBox');
 
       cardText.textContent = randomText;
-      animBox.innerHTML = selectAnimeIllustration(randomText, type);
+      animBox.innerHTML = getExactCardAnimation(randomText, type);
 
       if (type === 'truth') {
         badge.textContent = 'TRUTH 💬';
