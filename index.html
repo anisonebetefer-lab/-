@@ -18,8 +18,11 @@
 
     body {
       font-family: 'Assistant', system-ui, -apple-system, sans-serif;
-      background: #0f051d;
-      background: radial-gradient(circle at center, #240b36 0%, #0c0214 100%);
+      background: #1a0005;
+      background-image: 
+        radial-gradient(circle at center, #5c0612 0%, #1a0005 90%),
+        radial-gradient(circle at 20% 20%, rgba(235, 47, 6, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(184, 15, 10, 0.2) 0%, transparent 40%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -28,6 +31,18 @@
       min-height: 100vh;
       padding: 20px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Sex Toys Pattern Overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ctext x='10' y='30' font-size='22'%3E🗝️%3E/text%3E%3Ctext x='60' y='35' font-size='22'%3E🕯️%3E/text%3E%3Ctext x='15' y='80' font-size='22'%3E🎀%3E/text%3E%3Ctext x='65' y='75' font-size='22'%3E🌶️%3E/text%3E%3C/svg%3E");
+      z-index: 0;
     }
 
     .container {
@@ -36,6 +51,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      z-index: 1;
     }
 
     .header {
@@ -44,30 +60,33 @@
     }
 
     .header h1 {
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      background: linear-gradient(45deg, #ff4b2b, #ff416c, #e91e63);
+      background: linear-gradient(45deg, #ff4b5c, #ff2a4b, #ff758c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.5px;
       margin-bottom: 4px;
+      text-shadow: 0 0 15px rgba(255, 42, 75, 0.3);
     }
 
     .stage-badge {
       font-size: 1.1rem;
       font-weight: 800;
-      color: #ff7675;
+      color: #ff758c;
       margin-top: 4px;
     }
 
+    /* Progress Bar */
     .progress-box {
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(40, 0, 10, 0.6);
       border-radius: 12px;
       padding: 8px 12px;
       margin-bottom: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 75, 92, 0.25);
       text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
     }
 
     .progress-bar-bg {
@@ -81,15 +100,17 @@
 
     .progress-fill {
       height: 100%;
-      width: 5%;
-      background: linear-gradient(90deg, #e91e63, #ff4757);
+      width: 3%;
+      background: linear-gradient(90deg, #ff2a4b, #ff758c);
       transition: width 0.4s ease;
+      box-shadow: 0 0 10px #ff2a4b;
     }
 
+    /* Card Flip FX */
     .card-wrapper {
       perspective: 1000px;
       width: 100%;
-      height: 320px;
+      height: 330px;
       margin-bottom: 20px;
     }
 
@@ -117,33 +138,82 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(255, 75, 92, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
     }
 
     .card-front {
-      background: linear-gradient(145deg, #1c0a2a, #12051d);
-      color: #a29bfe;
+      background: linear-gradient(145deg, #2b030a, #150004);
+      color: #ffb3c1;
     }
 
-    .card-front .icon {
-      font-size: 3.5rem;
-      margin-bottom: 12px;
+    /* 3D Coin FX */
+    .coin-container {
+      width: 100px;
+      height: 100px;
+      perspective: 1000px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .coin {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+      border-radius: 50%;
+    }
+
+    .coin-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 3px solid #ffb380;
+      box-shadow: 0 0 20px rgba(255, 75, 92, 0.6), inset 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .coin-heads {
+      background: linear-gradient(135deg, #d4143d, #80001c);
+      color: #fff;
+    }
+
+    .coin-tails {
+      background: linear-gradient(135deg, #ff4b2b, #b30000);
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+
+    .coin-side span {
+      font-size: 2.2rem;
+    }
+
+    .coin-side label {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      margin-top: 2px;
     }
 
     .card-back {
-      background: linear-gradient(145deg, #280e3b, #170724);
+      background: linear-gradient(145deg, #38040e, #1c0006);
       transform: rotateY(180deg);
     }
 
     .card-back.truth-bg {
-      border-color: rgba(156, 39, 176, 0.5);
-      box-shadow: 0 10px 30px rgba(156, 39, 176, 0.3);
+      border-color: rgba(255, 117, 140, 0.5);
+      box-shadow: 0 10px 30px rgba(255, 42, 75, 0.4);
     }
 
     .card-back.dare-bg {
-      border-color: rgba(233, 30, 99, 0.5);
-      box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+      border-color: rgba(255, 75, 43, 0.5);
+      box-shadow: 0 10px 30px rgba(255, 75, 43, 0.4);
     }
 
     .badge {
@@ -155,8 +225,8 @@
       margin-bottom: 14px;
     }
 
-    .badge.truth { background: rgba(156, 39, 176, 0.2); border: 1px solid rgba(156, 39, 176, 0.4); color: #dcdde1; }
-    .badge.dare { background: rgba(233, 30, 99, 0.2); border: 1px solid rgba(233, 30, 99, 0.4); color: #dcdde1; }
+    .badge.truth { background: rgba(255, 42, 75, 0.25); border: 1px solid rgba(255, 75, 140, 0.5); color: #ffb3c1; }
+    .badge.dare { background: rgba(255, 75, 43, 0.25); border: 1px solid rgba(255, 75, 43, 0.5); color: #ffd1b3; }
 
     .card-text {
       font-size: 1.15rem;
@@ -166,6 +236,7 @@
       text-align: center;
     }
 
+    /* Controls */
     .controls {
       display: flex;
       flex-direction: column;
@@ -188,11 +259,15 @@
       justify-content: center;
       gap: 8px;
       transition: all 0.2s ease;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 25px rgba(179, 0, 28, 0.5);
     }
 
     .btn-coin {
-      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      background: linear-gradient(135deg, #ff2a4b, #b3001c);
+    }
+
+    .btn-coin:active {
+      transform: scale(0.98);
     }
 
     .btn-choice {
@@ -204,10 +279,10 @@
       flex: 1;
       padding: 12px;
       border-radius: 14px;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       font-weight: 700;
       color: white;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       cursor: pointer;
     }
 
@@ -222,24 +297,38 @@
 
   <div class="container">
     <div class="header">
-      <h1>🔥 משחק זוגי אינטימי</h1>
+      <h1>🔥 משחק תשוקה זוגי</h1>
       <div id="stageTitle" class="stage-badge">שלב 1: 🌶️ חימום</div>
     </div>
 
     <div class="progress-box">
-      <span id="progressText" style="font-size: 0.85rem; opacity: 0.8;">טמפרטורת המשחק: 5% (חימום)</span>
+      <span id="progressText" style="font-size: 0.85rem; opacity: 0.85;">טמפרטורת המשחק: 3% (חימום)</span>
       <div class="progress-bar-bg">
         <div id="progressFill" class="progress-fill"></div>
       </div>
     </div>
 
-    <!-- Card -->
+    <!-- Card Wrapper -->
     <div class="card-wrapper">
       <div class="card" id="card">
+        <!-- Card Front (Coin Interaction) -->
         <div class="card-face card-front">
-          <div class="icon">🎲</div>
-          <div class="hint">לחצו למטה להטלת מטבע תשוקה או לבחירה!</div>
+          <div class="coin-container" onclick="spinCoinAndDraw()">
+            <div class="coin" id="coin">
+              <div class="coin-side coin-heads">
+                <span>💋</span>
+                <label>אמת</label>
+              </div>
+              <div class="coin-side coin-tails">
+                <span>🔥</span>
+                <label>חובה</label>
+              </div>
+            </div>
+          </div>
+          <div class="hint" style="font-size: 0.95rem; opacity: 0.9;">לחצו על המטבע לסחרור הגורל!</div>
         </div>
+
+        <!-- Card Back (Question / Dare) -->
         <div class="card-face card-back" id="cardBack">
           <div id="badge" class="badge">אמת 💬</div>
           <div id="cardText" class="card-text">טוען...</div>
@@ -249,8 +338,8 @@
 
     <!-- Controls -->
     <div class="controls">
-      <button class="btn btn-coin" onclick="rollFate()">
-        🎲 הטל/י מטבע תשוקה (אמת או חובה)
+      <button class="btn btn-coin" onclick="spinCoinAndDraw()">
+        🪙 הטל/י מטבע תשוקה
       </button>
       
       <div class="btn-choice">
@@ -268,6 +357,8 @@
     let currentLevel = 1;
     let cardCount = 0;
     let isFlipped = false;
+    let isSpinning = false;
+    let coinRotation = 0;
 
     const cardsData = {
       1: {
@@ -322,54 +413,87 @@
           "העבר/י את הלשון בקו הצוואר והאוזן של בן/בת הזוג באיטיות."
         ]
       },
-      3: {
+      "3_oral": {
         truth: [
           "מהי הפנטזיה האוראלית הכי גדולה שלך לגבי הלילה?",
-          "איזו תנוחת חדירה הכי גורמת לך לאבד שליטה וליהנות בטירוף?",
-          "מה את/ה הכי אוהב/ת שנעשה תוך כדי חדירה (קצב, מגע נוסף, מילים)?",
-          "איזה סוג של מין אוראלי את/ה הכי אוהב/ת לקבל או לתת?",
-          "מהו הקצב המועדף עליך בחדירה – איטי ועמוק או מהיר ועוצמתי?",
-          "מה המחשבה הכי פרועה שסוחפת אותך כשאת/ה מגיע/ה לשיא?",
-          "אם היית יכול/ה לבחור תנוחה אחת בלבד לסיום הלילה, מה היא היתה?",
-          "איזה חלק בגוף שלך את/ה הכי רוצה שירדו לך אליו עכשיו?",
-          "מה המילה או המשפט שהכי מדליקים אותך לשמוע באמצע אקט פיזי?",
-          "איזה רגע מהאקטים הפיזיים שעשינו בעבר היית רוצה לשחזר עכשיו בדיוק?"
+          "איזה סוג של מגע בלשון ובשפתיים הכי מעורר אותך?",
+          "מה את/ה הכי אוהב/ת שנעשה תוך כדי מין אוראלי (קצב, ליטוף נוסף)?",
+          "מהו המקצב המועדף עליך כשירדים לך – איטי ועדין או ממוקד ועוצמתי?",
+          "איזה חלק בגוף שלך את/ה הכי רוצה שירדו לו עכשיו?"
         ],
         dare: [
           "תרד/י לבן/בת הזוג (מין אוראלי) במשך 2 דקות רצופות בקצב שלו/ה.",
+          "תרד/י לבן/בת הזוג תוך כדי שאת/ה משלב/ת מגע ידיים באזורים רגישים נוספים.",
+          "בצע/י מין אוראלי מושקע ומפנק במיקוד מלא במשך 3 דקות.",
+          "עשה/י שימוש בלשון ובנשיקות חמות לאורך הירכיים הפנימיות בדרך למין אוראלי.",
+          "הוריד/י לבן/בת הזוג את פריט הלבוש התחתון שנשאר עם השיניים בלבד והתחל/י במין אוראלי."
+        ]
+      },
+      "3_penetration": {
+        truth: [
+          "איזו תנוחת חדירה הכי גורמת לך לאבד שליטה וליהנות בטירוף?",
+          "מה את/ה הכי אוהב/ת שנעשה תוך כדי חדירה (קצב, מגע נוסף, דיבורים)?",
+          "מהו הקצב המועדף עליך בחדירה כרגע – איטי ועמוק או מהיר ועוצמתי?",
+          "מה המחשבה הכי פרועה שסוחפת אותך כשאת/ה מגיע/ה לשיא בחדירה?",
+          "אם היית יכול/ה לבחור תנוחה אחת בלבד לסיום הלילה, מה היא היתה?"
+        ],
+        dare: [
           "התחילו אקט של חדירה בתנוחה לבחירת בן/בת הזוג למשך 3 דקות לפחות.",
-          "תרד/י לבן/בת הזוג תוך כדי שאת/ה משלב/ת מגע עם הידיים באזורים רגישים נוספים.",
           "עברו לתנוחת חדירה איטית ועמוקה במיוחד, תוך מבט רצוף בעיניים.",
-          "הוריד/י לבן/בת הזוג את כל פריטי הלבוש שנשארו באמצעות השיניים והידיים בלבד.",
-          "קח/י פיקוד מלא והוביל/י אקט אוראלי או חדירה בקצב ובעוצמה שאת/ה בוחר/ת.",
-          "בצע/י מין אוראלי מושקע ומפנק עד שבן/בת הזוג יבקש ממך לעבור לשלב הבא.",
-          "עברו לחדירה מאחור (או תנוחה עמוקה אחרת) והמשיכו עד להגעה לשיא המשחקי.",
-          "שלב/י נשיקות סוערות על השפתיים והצוואר תוך כדי אקט של חדירה.",
-          "העבר/י את השליטה המלאה לגוף של בן/בת הזוג – הוא/היא קובעים את התנוחה, הקצב והאקט הפיזי עכשיו."
+          "קח/י פיקוד מלא והוביל/י אקט חדירה בקצב ובעוצמה שאת/ה בוחר/ת.",
+          "עברו לחדירה מאחור (או תנוחה עמוקה אחרת) והמשיכו ברציפות.",
+          "שלב/י נשיקות סוערות על השפתיים והצוואר תוך כדי אקט של חדירה."
         ]
       }
     };
 
-    // Tracking pulled indices to avoid duplicates
     const pulledIndices = {
       1: { truth: [], dare: [] },
       2: { truth: [], dare: [] },
-      3: { truth: [], dare: [] }
+      "3_oral": { truth: [], dare: [] },
+      "3_penetration": { truth: [], dare: [] }
     };
 
-    function rollFate() {
-      const choices = ['truth', 'dare'];
-      const randomChoice = choices[Math.floor(Math.random() * choices.length)];
-      drawCard(randomChoice);
+    function spinCoinAndDraw() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      // Reset flip if already looking at back of card
+      const card = document.getElementById('card');
+      if (isFlipped) {
+        card.classList.remove('flipped');
+        isFlipped = false;
+      }
+
+      const coin = document.getElementById('coin');
+      const isTruth = Math.random() < 0.5;
+      
+      // Calculate 3D rotations (at least 5 full spins = 1800deg)
+      const extraSpins = 1800;
+      const targetDeg = isTruth ? 0 : 180;
+      coinRotation += extraSpins + targetDeg + (360 - (coinRotation % 360));
+
+      coin.style.transform = `rotateY(${coinRotation}deg)`;
+
+      // Draw card after coin finishes spinning
+      setTimeout(() => {
+        isSpinning = false;
+        drawCard(isTruth ? 'truth' : 'dare');
+      }, 1500);
+    }
+
+    function getActiveDataKey() {
+      if (currentLevel === 1) return 1;
+      if (currentLevel === 2) return 2;
+      return (cardCount < 25) ? "3_oral" : "3_penetration";
     }
 
     function updateProgress() {
       cardCount++;
       
-      // Stage upgrades after 6 cards played per level
-      if (cardCount >= 12) {
+      if (cardCount >= 20) {
         currentLevel = 3;
-      } else if (cardCount >= 6) {
+      } else if (cardCount >= 10) {
         currentLevel = 2;
       }
 
@@ -377,7 +501,7 @@
       const progressText = document.getElementById('progressText');
       const progressFill = document.getElementById('progressFill');
 
-      let pct = Math.min(Math.round((cardCount / 18) * 100), 100);
+      let pct = Math.min(Math.round((cardCount / 30) * 100), 100);
       progressFill.style.width = pct + '%';
 
       if (currentLevel === 1) {
@@ -387,18 +511,23 @@
         stageTitle.textContent = 'שלב 2: 🔥 מגע חושני';
         progressText.textContent = `טמפרטורת המשחק: ${pct}% (מגע חושני!)`;
       } else {
-        stageTitle.textContent = 'שלב 3: 💥 ללא גבולות';
-        progressText.textContent = `טמפרטורת המשחק: 100% (שיא התשוקה!)`;
+        if (cardCount < 25) {
+          stageTitle.textContent = 'שלב 3: 💥 ללא גבולות (אוראלי)';
+          progressText.textContent = `טמפרטורת המשחק: ${pct}% (מין אוראלי)`;
+        } else {
+          stageTitle.textContent = 'שלב 3: 💥 שיא התשוקה (חדירה)';
+          progressText.textContent = `טמפרטורת המשחק: 100% (חדירה בלבד!)`;
+        }
       }
     }
 
     function getRandomCardText(type) {
-      const fullList = cardsData[currentLevel][type];
-      let usedList = pulledIndices[currentLevel][type];
+      const activeKey = getActiveDataKey();
+      const fullList = cardsData[activeKey][type];
+      let usedList = pulledIndices[activeKey][type];
 
-      // Reset pool if all cards in this category were drawn
       if (usedList.length >= fullList.length) {
-        pulledIndices[currentLevel][type] = [];
+        pulledIndices[activeKey][type] = [];
         usedList = [];
       }
 
@@ -412,7 +541,9 @@
     }
 
     function drawCard(type) {
-      updateProgress();
+      if (!isSpinning) {
+        updateProgress();
+      }
 
       const randomText = getRandomCardText(type);
 
@@ -435,11 +566,6 @@
       if (!isFlipped) {
         card.classList.add('flipped');
         isFlipped = true;
-      } else {
-        card.classList.remove('flipped');
-        setTimeout(() => {
-          card.classList.add('flipped');
-        }, 250);
       }
     }
   </script>
